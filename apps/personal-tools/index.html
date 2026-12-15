@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+  <script src="/ui/site-theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101017" />
+    <meta name="description" content="算算两个日期之间相隔几天。" />
+    <title>其他工具 · Lunaria 星月小筑</title>
+    <link rel="icon" href="data:," />
+    <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css"
+      onerror="this.onerror=null;this.href='https://unpkg.com/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css'" />
+    <link rel="stylesheet" href="/ui/theme.css" />
+    <link rel="stylesheet" href="/ui/night-room.css" />
+    <script type="module" src="/ui/splash.js"></script>
+    <script src="/tools/tools.js" defer></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --desk-bg: var(--lunaria-night);
+        --desk-text: rgba(255, 255, 255, .92);
+        --desk-muted: rgba(255, 255, 255, .65);
+        --literary: 'LXGW WenKai Screen', 'Kaiti SC', 'KaiTi', serif;
+        background: var(--desk-bg);
+        color: var(--desk-text);
+        font-family: var(--literary);
+      }
+      .workbench { width: min(87%, 80rem); margin-inline: auto; }
+      .sitebar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        min-height: 64px;
+        padding: 0 clamp(18px, 6vw, 96px);
+        border-bottom: 1px solid rgba(255, 255, 255, .04);
+        background: rgba(16, 16, 23, .22);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        color: var(--desk-text);
+      }
+      .sitebar a { gap: 8px; }
+      .sitebar a b { font: 400 20px/1.2 var(--literary); letter-spacing: .12em; }
+      .sitebar > span { color: var(--desk-muted); }
+      .skip { background: #fff; color: var(--desk-bg); }
+      .workbench { padding-block: clamp(32px, 6vw, 64px) 48px; }
+      .workbench h1, .workbench h2 { margin: 0; }
+      .workbench h1 {
+        font: 400 clamp(2.5rem, 5vw, 4rem)/1.2 'Zhi Mang Xing', var(--literary);
+        letter-spacing: .12em;
+        text-shadow: 0 0 24px rgba(200, 180, 255, .12);
+      }
+      .workbench h2 { font: 400 1.5rem/1.2 var(--literary); }
+      .workbench p { margin: 8px 0 0; line-height: 1.65; }
+      .tool {
+        width: min(100%, 38rem);
+        margin-top: 28px;
+        padding: clamp(24px, 4vw, 34px);
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .025) 100%);
+        backdrop-filter: blur(28px) saturate(160%);
+        -webkit-backdrop-filter: blur(28px) saturate(160%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 28px 64px rgba(0, 0, 0, .45);
+      }
+      .tool form { margin-top: 24px; }
+      .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .tool label { display: grid; min-width: 0; gap: 8px; }
+      .tool input {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, .10);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .04);
+        color: var(--desk-text);
+      }
+      .tool :is(input, output) { font-variant-numeric: tabular-nums; }
+      .action {
+        min-height: 42px;
+        margin-top: 18px;
+        padding: 8px 20px;
+        border: 1px solid rgba(255, 255, 255, .20);
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .06) 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+        color: var(--desk-text);
+        cursor: pointer;
+        transition: all .2s ease;
+      }
+      .action:hover {
+        border-color: rgba(255, 255, 255, .28);
+        background: linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .10) 100%);
+      }
+      .tool :focus-visible { outline-color: #fff; }
+      .result { min-height: 64px; margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--lunaria-line); }
+      .result-label { color: var(--desk-muted); font-size: .875rem; }
+      .result output { display: block; margin-top: 4px; font-size: 1.25rem; }
+      @media (width < 768px) {
+        .sitebar, .workbench { width: 90%; }
+        .sitebar a b { font-size: 18px; }
+      }
+      @media (max-width: 380px) {
+        .fields { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+    <link rel="stylesheet" href="/ui/site-theme.css">
+</head>
+  <body class="lunaria-splash">
+    <canvas id="splash" class="lunaria-canvas" aria-hidden="true"></canvas>
+    <a class="skip" href="#tools">跳到其他工具</a>
+    <header class="sitebar">
+      <a href="/" aria-label="返回星月小筑首页"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><b>星月小筑</b></a>
+      <span>其他工具</span>
+      <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
+    </header>
+    <main class="workbench" id="tools">
+      <h1>其他工具</h1>
+      <noscript><p>请启用 JavaScript 使用日子计算器。</p></noscript>
+      <section class="tool" id="date-tool" aria-labelledby="date-title">
+        <h2 id="date-title">日子计算器</h2>
+        <form id="date-form">
+          <div class="fields">
+            <label>起始日<input id="date-start" type="date" required /></label>
+            <label>结束日<input id="date-end" type="date" required /></label>
+          </div>
+          <button class="action" type="submit">计算相隔天数</button>
+        </form>
+        <div class="result">
+          <span class="result-label">计算结果</span>
+          <output id="date-result" for="date-start date-end" aria-live="polite"></output>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "/": "apps/portal/index.html", "/app.js": "apps/portal/app.js", "/home.css": "apps/portal/home.css",
+  "/watch/": "apps/Piik/portal/index.html", "/comments/": "apps/portal/comments.html",
+  "/tools/": "apps/personal-tools/catalog.html", "/tools/date/": "apps/personal-tools/index.html",
+  "/tools/tools.js": "apps/personal-tools/tools.js", "/daily/": "apps/ai-daily/index.html"
+}

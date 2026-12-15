@@ -1,0 +1,13 @@
+:root {
+  --site-bg: #101017;
+  --site-glow: #1c1e2c;
+  --site-text: #f4f2e9;
+  --site-muted: #c0bfcd;
+  --site-card: #1d1e2a;
+  --site-line: #818296;
+  --site-danger: #f1b4af;
+  --site-title: 'LXGW WenKai Screen', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  --site-body: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+:root{--night:#192330;--star:#F4F2E9;--paper:#ECEDE5;--green:#29463D;--ink:var(--night);--muted:#52655c;--line:#bdc7bc;--serif:'Songti SC','Noto Serif CJK SC','SimSun',serif;--sans:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}a{color:var(--green);text-underline-offset:.24em}:focus-visible{outline:3px solid currentColor;outline-offset:3px}.skip{position:fixed;top:-100px;left:1rem;padding:.7rem;background:var(--star);z-index:9}.skip:focus{top:.5rem}.sitebar{background:rgba(16,16,23,.65);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.04);color:var(--star);display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.35rem clamp(18px,6vw,96px);min-height:64px;flex:none}.sitebar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.sitebar a:hover{text-decoration:underline}.sitebar b,.mast{font:600 1.25rem var(--serif)}.sitebar span{font-size:.9rem}.page{max-width:52rem;margin:clamp(2rem,7vh,5rem) auto;padding:0 1.4rem}.page h1{font:500 clamp(2rem,4vw,3.3rem)/1.2 var(--serif)}.page p,.page li{line-height:1.8}.page li{margin-bottom:1rem}.page button{background:var(--green);color:var(--star);border:0;padding:.7rem 1rem;cursor:pointer}.room-shell{height:100vh;height:100dvh;display:flex;flex-direction:column}.room-shell main{flex:1;min-height:0}.room-shell iframe{border:0;width:100%;height:100%;display:block;background:var(--star)}[hidden]{display:none!important}

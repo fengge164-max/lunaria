@@ -1,0 +1,212 @@
+:root {
+  color-scheme: dark;
+  background: #101017;
+  color: var(--star);
+  --moon-ink: 255, 255, 255;
+  --literary: 'LXGW WenKai Screen', 'Kaiti SC', 'KaiTi', serif;
+  --hairline: #ffffff1a;
+  font-family: var(--literary);
+}
+body:not(.lunaria-home) { overflow-x: clip; }
+.lunaria-home .first-view { width: 100%; min-height: 100vh; min-height: 100svh; }
+.lunaria-home .skip { z-index: 11; }
+.lunaria-home #site-auth-dialog .site-modes [data-mode="login"][aria-pressed="false"] { display: none; }
+.lunaria-home .site-head { position: relative; }
+.first-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 67% 36%, #191b2a, #101017 76%);
+}
+#splash {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.page-width { width: var(--site-width, min(87%, 1280px)); margin-inline: auto; }
+.skip { color: #101017; }
+.site-head { position: sticky; top: 0; z-index: 10; }
+.mast { display: inline-flex; align-items: center; text-decoration: none; }
+.mast {
+  flex: none;
+  min-height: 44px;
+  gap: 10px;
+  color: rgba(var(--moon-ink), .92);
+  font: 400 20px/1.2 var(--literary);
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.mast svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mast a { display: inline-flex; align-items: center; color: inherit; text-decoration: none; min-height: 44px; }
+.mast-name { gap: 10px; }
+.moon-menu { position: relative; font: 1rem/1.5 var(--site-body); letter-spacing: normal; }
+.moon-entry {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.moon-entry:hover, .moon-entry[aria-expanded="true"] { background: #ffffff0b; }
+.mast a:focus-visible, .room-nav a:focus-visible, .moon-entry:focus-visible { outline: 2px solid var(--star); outline-offset: 4px; }
+.moon-panel {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + 10px) auto auto 0;
+  width: min(15.5rem, calc(100vw - 3rem));
+  padding: .55rem;
+  background: linear-gradient(180deg, rgba(32, 34, 48, .78) 0%, rgba(18, 19, 28, .72) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 24px 54px rgba(0, 0, 0, .48);
+  white-space: normal;
+}
+#moon-menu-panel {
+  background: #191b26;
+  border-color: rgb(255 255 255 / .10);
+  box-shadow: 0 10px 28px rgb(0 0 0 / .20);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  max-height: calc(100vh - 88px);
+  max-height: calc(100svh - 88px);
+  overflow-y: auto;
+}
+html[data-theme="light"] #moon-menu-panel {
+  background: var(--site-card);
+  border-color: rgb(32 53 43 / .10);
+  box-shadow: 0 8px 24px rgb(32 53 43 / .07);
+}
+.moon-hint {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 2px) auto auto 0;
+  padding: .3em .7em;
+  border: 1px solid var(--theme-edge);
+  border-radius: .5rem;
+  color: var(--theme-fg);
+  background: var(--site-card);
+  font: 14px/1.5 var(--literary);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+@media (max-width: 800px) {
+  /* 放在月牙上沿，不盖住下排导航或右侧站名。 */
+  .lunaria-home .moon-hint { inset: -11px auto auto 0; font: 12px/1.25 var(--literary); padding: 0 .3em; }
+}
+.moon-entry[aria-expanded="false"]:focus-visible + .moon-hint:not([data-dismissed]) {
+  opacity: 1;
+  transition-delay: .4s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .moon-entry[aria-expanded="false"]:hover + .moon-hint:not([data-dismissed]) {
+    opacity: 1;
+    transition-delay: .4s;
+  }
+}
+.moon-panel a, .moon-panel button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--site-text);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.moon-panel a:hover, .moon-panel button:hover { background: #ffffff14; }
+.moon-user { margin: 0 0 .35rem; padding: .45rem .65rem; border-bottom: 1px solid var(--site-line); overflow-wrap: anywhere; }
+.moon-panel .site-error:empty { display: none; }
+.poem-stage {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(16px, 2.5vh, 32px);
+}
+.poem {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-self: start;
+  column-gap: .8em;
+  margin: 0;
+  /* Anchor both columns to the same bounded measure as the masthead. */
+  margin-inline-start: calc(50% - min(12vw, 24%) - 1.44em);
+  color: rgba(var(--moon-ink), .88);
+  font: normal clamp(40px, 5.5vw, 76px)/1.04 'Zhi Mang Xing', 'LXGW WenKai Screen', serif;
+  letter-spacing: .15em;
+  text-shadow: 0 0 24px rgba(200, 180, 255, .12);
+}
+/* 七字加错落约 9.2em；矮屏给顶栏、落款和上下留白预留约 26% 高度。 */
+@media (min-width: 801px) {
+  .lunaria-home .poem {
+    font-size: clamp(40px, min(5.5vw, 8vh, max(76px, 3vw)), 92px);
+    font-size: clamp(40px, min(5.5vw, 8svh, max(76px, 3vw), calc((100svh - 184px) / 9.2)), 92px);
+  }
+}
+.poem span { writing-mode: vertical-rl; text-orientation: upright; }
+.poem span + span { margin-top: 1.15em; }
+.site-foot {
+  border-top: 1px solid rgba(255, 255, 255, .05);
+  padding: 9px 0 13px;
+  text-align: center;
+  color: rgba(var(--moon-ink), .35);
+  font-family: var(--literary);
+  font-size: clamp(.875rem, .65vw, 1rem);
+  letter-spacing: .05em;
+  line-height: 1.55;
+}
+.site-foot a {
+  display: inline-flex;
+  max-width: min(100%, 34rem);
+  vertical-align: top;
+  padding-inline: .35em;
+  gap: .6em;
+  color: rgba(var(--moon-ink), .65);
+  min-height: 36px;
+  align-items: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.site-foot [data-latest-label] { flex: none; max-width: 100%; }
+.site-foot a:has([data-latest-summary]:not([hidden])) [data-latest-label] { max-width: 42%; }
+.site-foot [data-latest-summary] {
+  min-width: 0;
+  text-align: start;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: clip;
+}
+.site-foot a:is(:hover,:focus-visible) { color: var(--theme-fg); text-decoration: underline; }
+@media (max-width: 800px) {
+  .poem { justify-self: center; margin-inline-start: 0; font-size: clamp(32px, min(10vw, 7.4svh), 56px); }
+}

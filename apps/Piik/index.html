@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101017" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <title>一起看叭 · Piik · Lunaria 星月小筑</title>
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+        z-index: 40;
+      }
+      html:not([data-theme="dark"]) #splash { display: none; }
+    </style>
+    <script>
+      (() => {
+        const valid = value => value === "light" || value === "dark" ? value : null;
+        const urlTheme = valid(new URLSearchParams(location.search).get("theme"));
+        let cookieTheme = null;
+        let storedTheme = null;
+        try {
+          cookieTheme = valid(document.cookie.match(/(?:^|;\s*)lunaria_theme=([^;]*)/)?.[1]);
+        } catch { /* Cookies may be blocked. */ }
+        try {
+          storedTheme = valid(localStorage.getItem("libretv-theme"));
+        } catch { /* Storage may be blocked. */ }
+        const theme = urlTheme ?? cookieTheme ?? storedTheme ?? "dark";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101017" : "#f7f5ed";
+      })();
+    </script>
+  </head>
+  <body>
+    <canvas id="splash" aria-hidden="true"></canvas>
+    <div id="root"></div>
+    <script type="module" src="/lunaria/splash.js" defer></script>
+    <script type="module" src="/src/client/main.tsx"></script>
+  </body>
+</html>

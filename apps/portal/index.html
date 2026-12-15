@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="/ui/site-theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101017">
+  <title>星月小筑 · Lunaria</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css"
+    onerror="this.onerror=null;this.href='https://unpkg.com/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css'">
+  <link rel="stylesheet" href="/ui/theme.css">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/ui/site.css">
+  <script type="module" src="/ui/splash.js"></script>
+  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="/ui/site-theme.css">
+</head>
+<body class="lunaria-home">
+  <div class="first-view">
+  <canvas id="splash" aria-hidden="true"></canvas>
+  <a class="skip" href="#rooms">跳到小站入口</a>
+  <header class="site-head">
+    <div class="page-width head-inner">
+      <div class="mast">
+        <div class="moon-menu" id="moon-menu">
+          <button class="moon-entry" type="button" aria-label="小站账号菜单" aria-controls="moon-menu-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg></button>
+          <span class="moon-hint" aria-hidden="true">账号菜单</span>
+          <div class="moon-panel site-ui" id="moon-menu-panel" hidden>
+            <p class="moon-user" data-moon-user hidden></p>
+            <a href="/account/" data-moon-login>登录</a>
+            <a href="/account/?mode=register" data-moon-register>注册</a>
+            <button type="button" data-moon-logout hidden>退出</button>
+            <a href="/admin/" data-moon-admin hidden>后台</a>
+            <p class="site-error" data-moon-error role="alert"></p>
+          </div>
+        </div>
+        <a class="mast-name" href="/" aria-label="星月小筑首页"><span>星月小筑</span><small lang="en">Lunaria</small></a>
+      </div>
+      <nav id="rooms" class="room-nav" tabindex="-1" aria-label="小站入口">
+        <a href="/watch/">一起看叭</a>
+        <a href="/tv/">STAR TV</a>
+        <a href="/tools/">其他工具</a>
+        <a href="/daily/">AI日报</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page-width poem-stage">
+    <h1 class="poem"><span>醉后不知天在水</span><span>满船清梦压星河</span></h1>
+  </main>
+  <footer class="page-width site-foot"><a href="/comments/"><span data-latest-label>最新留言</span><span data-latest-summary hidden></span></a></footer>
+  </div>
+
+  <dialog id="site-auth-dialog" class="site-dialog site-ui" aria-labelledby="auth-dialog-title">
+    <button class="site-button site-close" type="button" data-auth-close aria-label="关闭登录窗口">×</button>
+    <h2 id="auth-dialog-title" class="site-title" data-auth-title>登录</h2>
+    <div data-auth-form></div>
+  </dialog>
+</body>
+</html>

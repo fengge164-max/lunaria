@@ -1,0 +1,55 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+import { Providers } from '@/components/providers';
+import { tvPath } from '@/lib/tv-path';
+
+// Keep authenticated page and RSC responses out of shared caches.
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'STAR TV · Lunaria 星月小筑',
+    template: '%s · STAR TV',
+  },
+  description:
+    'STAR TV 在线视频搜索与观看平台。',
+  icons: {
+    icon: [
+      { url: tvPath('/favicon.ico?v=startv2'), sizes: '48x48' },
+      { url: tvPath('/icons/icon-96.png?v=startv2'), sizes: '96x96', type: 'image/png' },
+      { url: tvPath('/icons/icon-192.png?v=startv2'), sizes: '192x192', type: 'image/png' },
+      { url: tvPath('/icons/icon-512.png?v=startv2'), sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: tvPath('/icons/apple-touch-icon.png?v=startv2'), sizes: '180x180', type: 'image/png' }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#101017',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        {/* 首屏前同步主题，避免亮暗闪烁 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              `(function(){var root=document.documentElement;root.toggleAttribute('data-in-portal',window.self!==window.top);var t=document.cookie.match(/(?:^|;\\s*)lunaria_theme=(light|dark)(?:;|$)/)?.[1];if(!t){try{t=localStorage.getItem('libretv-theme');if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){}}var d=t!=='light';root.classList.toggle('dark',d);root.dataset.theme=d?'dark':'light';})()`,
+          }}
+        />
+        {/* Browsers must include the site session even for a same-origin manifest. */}
+        <link rel="manifest" href={tvPath('/manifest.webmanifest')} crossOrigin="use-credentials" />
+        <link rel="stylesheet" href={tvPath('/lunaria/night-room.css')} />
+      </head>
+      <body className="lunaria-splash">
+        <canvas id="splash" className="lunaria-canvas" aria-hidden="true" />
+        <script type="module" src={tvPath('/lunaria/splash.js')} defer />
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}

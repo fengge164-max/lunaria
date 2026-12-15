@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="/ui/site-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101017">
+  <title><!--section-title--> · 星月小筑</title>
+  <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css">
+  <link rel="stylesheet" href="/ui/theme.css">
+  <link rel="stylesheet" href="/ui/admin.css">
+  <link rel="stylesheet" href="/ui/site-theme.css">
+</head>
+<body class="admin-shell">
+  <a class="admin-skip" href="#section">跳到管理内容</a>
+  <header class="site-head">
+    <div class="page-width head-inner">
+      <a class="mast-name" href="/" aria-label="星月小筑首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><span>星月小筑</span><small lang="en">Lunaria</small></a>
+      <div class="masthead-actions">
+        <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
+        <form method="post" action="/api/site/logout" enctype="application/x-www-form-urlencoded">
+          <!--csrf-->
+          <button class="logout" type="submit">退出登录</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <main class="page-width admin-main">
+    <nav class="admin-subnav" aria-label="后台板块"><!--sections--></nav>
+    <section class="admin-section" id="section" aria-labelledby="section-title" tabindex="-1">
+      <h1 id="section-title" class="section-title"><!--section-title--></h1>
+      <!--notice-->
+      <!--content-->
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* The homepage's visual palette, used only by pages that opt in. */
+:root {
+  --lunaria-night: #101017;
+  --lunaria-surface: #1a1c26;
+  --lunaria-raised: #242632;
+  --lunaria-star: #f4f2e9;
+  --lunaria-muted: #b9bac7;
+  --lunaria-line: rgb(255 255 255 / .19);
+  --lunaria-serif: 'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif;
+}
+
+body.lunaria-splash { isolation: isolate; }
+#splash.lunaria-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 40;
+  mix-blend-mode: screen;
+}
+
+html:has(body.lunaria-room) { color-scheme: dark; background: var(--lunaria-night); }
+.lunaria-room { color: var(--lunaria-star); }
+.lunaria-room .sitebar {
+  min-height: 56px;
+  padding: 0 clamp(16px, 6vw, 96px);
+  background: var(--lunaria-night);
+  border-bottom: 1px solid var(--lunaria-line);
+}
+.lunaria-room .sitebar a { gap: 8px; }
+.lunaria-room .sitebar > span, .lunaria-room .page p { color: var(--lunaria-muted); }
+.lunaria-room .page a { color: var(--lunaria-star); }
+.lunaria-room .page button {
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--lunaria-star);
+  color: var(--lunaria-night);
+}
+.lunaria-room iframe { background: var(--lunaria-night); }
+.lunaria-room:has(iframe:not([hidden])) #splash.lunaria-canvas { display: none; }

@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回到星下小站</title><p>正在返回小站…</p><script>
+// Compatibility for already-deployed preview artifacts. Mounted pages link to / directly.
+const site = new URL(location.origin);
+if (!location.pathname.startsWith('/tv/')) {
+  if (site.hostname.startsWith('tv.')) site.hostname = site.hostname.slice('tv.'.length);
+  else site.port = '4173';
+}
+site.pathname = '/';
+location.replace(site.href);
+</script></html>

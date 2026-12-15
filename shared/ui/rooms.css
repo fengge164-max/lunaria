@@ -1,0 +1,83 @@
+/* The application owns scrolling below the site navigation, including on mobile. */
+.room-page {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: clip;
+}
+.room-page .header {
+  flex: none;
+  background: rgb(12 19 20 / .62);
+}
+.room-page .navbar {
+  width: auto;
+  margin-inline: clamp(12px, 3.6vw, 92px);
+  border-bottom: 0;
+}
+.room-page .skip { color: var(--ink); }
+.media-workspace {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.media-workspace iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.media-workspace noscript { position: relative; padding: 1rem; display: block; }
+
+/* A stationary site bar above the scrolling tools desk. */
+.tools-workspace {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  color: var(--ink);
+  background: var(--paper);
+}
+.tools-desk {
+  width: min(calc(100% - 32px), 920px);
+  margin-inline: auto;
+  padding: clamp(18px, 4vh, 42px) 0 28px;
+}
+.tools-cover {
+  display: grid;
+  align-items: center;
+  min-height: clamp(155px, 23vh, 250px);
+  border: 1px solid #c9c9bb;
+  border-radius: 16px 16px 0 0;
+  background: #e7e6de url('/assets/room-tools-wide.webp') center 48% / cover;
+}
+.tools-cover-copy {
+  margin-left: 41%;
+  padding: clamp(16px, 3vw, 32px) 10% clamp(16px, 3vw, 32px) 0;
+}
+.tools-cover h1 { font: 650 clamp(27px, 3vw, 38px)/1.25 var(--serif); letter-spacing: .02em; }
+.tools-cover p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3e4c42; text-wrap: pretty; }
+.tools-sheet {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #c9c9bb;
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  background: #fbfaf5;
+}
+.tools-sheet .tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border: 0; }
+.tools-sheet .tool-row { padding: 16px; gap: 12px; border: 1px solid #e2dbcd; border-radius: 12px; background: #f5eee4; }
+.tools-sheet .tool-row + .tool-row { border-color: #d1dfd3; background: #eaf0e8; }
+.tools-sheet .tool-row:hover { border-color: #929e8e; }
+.tools-sheet .row-copy strong { font-size: 17px; }
+.tools-sheet .guides { margin-top: 28px; }
+.tools-sheet .guides h2 { font: 650 17px/1.4 Manrope,'Microsoft YaHei',sans-serif; }
+.tools-sheet .guide summary { min-height: 48px; }
+.desk-credit { margin-top: 14px; text-align: end; font-size: 12px; color: var(--muted); }
+.desk-credit a { padding-block: 6px; }
+@media (max-width: 650px) {
+  .tools-desk { width: calc(100% - 20px); padding-block: 12px 24px; }
+  .tools-sheet .tool-list { grid-template-columns: 1fr; gap: 10px; }
+  .tools-sheet .tool-row { padding: 12px; }
+  .tools-cover { background-position: 55% 48%; }
+  .tools-cover-copy { margin-left: 40%; padding-right: 13%; }
+  .tools-cover p { font-size: 14px; }
+}
