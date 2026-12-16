@@ -8,7 +8,6 @@
   font-family: var(--literary);
 }
 body:not(.lunaria-home) { overflow-x: clip; }
-.lunaria-home .first-view { width: 100%; min-height: 100vh; min-height: 100svh; }
 .lunaria-home .skip { z-index: 11; }
 .lunaria-home #site-auth-dialog .site-modes [data-mode="login"][aria-pressed="false"] { display: none; }
 .lunaria-home .site-head { position: relative; }
@@ -144,69 +143,254 @@ html[data-theme="light"] #moon-menu-panel {
 .moon-panel a:hover, .moon-panel button:hover { background: #ffffff14; }
 .moon-user { margin: 0 0 .35rem; padding: .45rem .65rem; border-bottom: 1px solid var(--site-line); overflow-wrap: anywhere; }
 .moon-panel .site-error:empty { display: none; }
-.poem-stage {
-  flex: 1;
-  display: grid;
-  align-items: center;
-  padding-block: clamp(16px, 2.5vh, 32px);
+
+/* 首页与留言页共用上面的账号菜单；夜景、题诗和导航排版只用于首页。 */
+.lunaria-home .first-view {
+  --head-height: clamp(56px, 10svh, 84px);
+  --site-width: min(81.11%, 1520px);
+  --nav-size: 15px;
+  --nav-gap: 34px;
+  --nav-title: #ebe6dc;
+  --nav-text: #a29f9a;
+  --nav-signature: #777570;
+  --hairline: rgb(235 230 220 / 9%);
+  --credit: #aaa59f;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #0c101b url('/assets/lunaria-night.webp') 73% 50% / cover no-repeat;
 }
-.poem {
+html[data-theme="light"] .lunaria-home .first-view {
+  --nav-title: var(--theme-fg);
+  --nav-text: var(--theme-muted);
+  --nav-signature: var(--theme-muted);
+  --hairline: var(--theme-edge);
+  --credit: var(--theme-muted);
+  background: var(--theme-bg);
+}
+@media (min-aspect-ratio: 8/5) {
+  /* 月心在底图高度的 1/4。横向裁切时留出导航和月牙的半径。 */
+  .lunaria-home .first-view {
+    background-position-y: max(50%, calc(var(--head-height) - 13vw), calc(15svh - 15.625vw));
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .lunaria-home .first-view { background-position-x: 65%; }
+}
+@media (max-aspect-ratio: 2/3) {
+  .lunaria-home .first-view {
+    background-image: url('/assets/lunaria-night-mobile.webp');
+    background-position: 87% max(35%, calc(var(--head-height) - 36vw));
+  }
+}
+
+/* 保留 44px 的可点击范围，月牙外圈为 30px。 */
+html[data-theme] body.lunaria-home header.site-head > .head-inner {
+  min-height: var(--head-height);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  gap: 16px;
+}
+.lunaria-home .mast { gap: 14px; }
+.lunaria-home .moon-entry {
+  position: relative;
+  margin-inline: -7px;
+  color: var(--nav-text);
+}
+.lunaria-home .moon-entry::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--hairline);
+  border-radius: inherit;
+}
+html[data-theme] .lunaria-home .site-head .moon-entry > svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  stroke: none;
+}
+.lunaria-home .moon-entry:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--nav-title); }
+.lunaria-home #moon-menu-panel [data-theme-toggle] {
+  display: flex;
+  justify-content: flex-start;
+  gap: .5em;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: .45rem .65rem;
+  border-radius: .55rem;
+  color: var(--site-text);
+}
+.lunaria-home #moon-menu-panel [data-theme-toggle]:hover { background: var(--theme-hover); }
+html[data-theme] .lunaria-home .site-head .mast-name {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: .08em;
+}
+html[data-theme] .lunaria-home .site-head .mast-name small {
+  font: 400 11px/1.2 var(--site-body);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  padding-top: 3px;
+}
+html[data-theme] .lunaria-home header .room-nav {
+  display: flex;
+  width: auto;
+  justify-content: flex-start;
+  align-self: center;
+  gap: var(--nav-gap);
+  font-weight: 400;
+  letter-spacing: .025em;
+}
+@media (max-width: 850px) {
+  .lunaria-home .first-view {
+    --site-width: calc(100% - 44px);
+    --nav-size: 14px;
+    --nav-gap: 18px;
+  }
+}
+@media (max-width: 559px) {
+  .lunaria-home .first-view {
+    --head-height: clamp(98px, 13.86svh, 117px);
+    --nav-gap: clamp(8px, 4.6vw, 18px);
+    --nav-size: clamp(13px, 3.59vw, 14px);
+    min-height: max(460px, 100svh);
+  }
+  html[data-theme] body.lunaria-home header.site-head > .head-inner {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: 6px;
+    /* 先留出顶部 6px、站名 44px 和导航 48px，再分配行间距。 */
+    gap: clamp(0px, var(--head-height) - 98px, 7px);
+  }
+  .lunaria-home .mast { gap: 12px; }
+  html[data-theme] .lunaria-home header .room-nav {
+    align-self: stretch;
+    margin-right: -22px;
+    padding-right: 12px;
+    min-height: 48px;
+    flex-wrap: wrap;
+    row-gap: 0;
+    border-block: 1px solid var(--hairline);
+  }
+}
+
+/* 字号、列距、错落和落款共用一个尺度，避免字体加载期间列轴漂移。 */
+.lunaria-home .poem-stage {
+  position: relative;
+  flex: none;
+  margin-block: max(12px, 16svh - var(--head-height)) 12px;
+  font-size: clamp(20px, min(5.78svh, 5.6vw), 80px);
+}
+.lunaria-home .poem {
+  position: relative;
+  left: .664em;
+  width: fit-content;
+  margin: 0 auto;
   display: flex;
   flex-direction: row-reverse;
   align-items: flex-start;
-  justify-self: start;
-  column-gap: .8em;
+  column-gap: 1.058em;
+  color: var(--nav-title);
+  font: 400 1em/1 'Zhi Mang Xing', var(--literary);
+  letter-spacing: .24em;
+}
+.lunaria-home .poem span,
+.lunaria-home .poem-credit > * {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+}
+.lunaria-home .poem span { width: 1em; }
+.lunaria-home .poem span + span { margin-top: 1.46em; }
+.lunaria-home .poem-credit {
+  position: absolute;
+  left: calc(50% - 2.135em);
+  bottom: .12em;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
   margin: 0;
-  /* Anchor both columns to the same bounded measure as the masthead. */
-  margin-inline-start: calc(50% - min(12vw, 24%) - 1.44em);
-  color: rgba(var(--moon-ink), .88);
-  font: normal clamp(40px, 5.5vw, 76px)/1.04 'Zhi Mang Xing', 'LXGW WenKai Screen', serif;
-  letter-spacing: .15em;
-  text-shadow: 0 0 24px rgba(200, 180, 255, .12);
+  color: var(--credit);
 }
-/* 七字加错落约 9.2em；矮屏给顶栏、落款和上下留白预留约 26% 高度。 */
-@media (min-width: 801px) {
-  .lunaria-home .poem {
-    font-size: clamp(40px, min(5.5vw, 8vh, max(76px, 3vw)), 92px);
-    font-size: clamp(40px, min(5.5vw, 8svh, max(76px, 3vw), calc((100svh - 184px) / 9.2)), 92px);
-  }
+.lunaria-home .poem-credit cite {
+  font: 400 13px/1 var(--literary);
+  letter-spacing: .5em;
+  margin-bottom: -.5em;
 }
-.poem span { writing-mode: vertical-rl; text-orientation: upright; }
-.poem span + span { margin-top: 1.15em; }
-.site-foot {
-  border-top: 1px solid rgba(255, 255, 255, .05);
-  padding: 9px 0 13px;
+.lunaria-home .poem-seal {
+  width: 21px;
+  height: 34px;
+  background: #9d3022;
+  border: 1px solid #bd5944;
+  border-radius: 2px;
+  color: #fff0de;
+  letter-spacing: 1px;
+  font: 400 14px/19px 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
   text-align: center;
-  color: rgba(var(--moon-ink), .35);
-  font-family: var(--literary);
-  font-size: clamp(.875rem, .65vw, 1rem);
-  letter-spacing: .05em;
-  line-height: 1.55;
 }
-.site-foot a {
-  display: inline-flex;
-  max-width: min(100%, 34rem);
-  vertical-align: top;
-  padding-inline: .35em;
-  gap: .6em;
-  color: rgba(var(--moon-ink), .65);
-  min-height: 36px;
+@media (max-aspect-ratio: 1/1) {
+  .lunaria-home .poem-stage {
+    margin-top: max(12px, 32.1svh - var(--head-height));
+    font-size: clamp(20px, min(4.266svh, 9.23vw), 60px);
+  }
+  .lunaria-home .poem {
+    left: 1.417em;
+    column-gap: .833em;
+    letter-spacing: .2em;
+  }
+  .lunaria-home .poem span + span { margin-top: 1.11em; }
+  .lunaria-home .poem-credit { left: calc(50% - 1.083em); gap: 6px; }
+}
+
+.lunaria-home .site-foot {
+  width: min(calc(100% - 11.11vw), 1600px);
+  min-height: 60px;
+  margin-top: auto;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid var(--hairline);
+  font: 14px/1.5 var(--literary);
+  text-align: center;
+}
+.lunaria-home .site-foot a {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-width: 0;
+  max-width: min(100%, 34rem);
+  min-height: 44px;
+  padding-inline: .35em;
+  color: var(--nav-text);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.site-foot [data-latest-label] { flex: none; max-width: 100%; }
-.site-foot a:has([data-latest-summary]:not([hidden])) [data-latest-label] { max-width: 42%; }
-.site-foot [data-latest-summary] {
+.lunaria-home .site-foot [data-latest-label] { flex: none; max-width: 100%; }
+.lunaria-home .site-foot a:has([data-latest-summary]:not([hidden])) [data-latest-label] { max-width: 42%; }
+.lunaria-home .site-foot [data-latest-summary] {
   min-width: 0;
-  text-align: start;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: clip;
 }
-.site-foot a:is(:hover,:focus-visible) { color: var(--theme-fg); text-decoration: underline; }
-@media (max-width: 800px) {
-  .poem { justify-self: center; margin-inline-start: 0; font-size: clamp(32px, min(10vw, 7.4svh), 56px); }
+.lunaria-home .site-foot a:is(:hover, :focus-visible) { color: var(--nav-title); text-decoration: underline; }
+@media (max-width: 559px) {
+  .lunaria-home .site-foot { width: 100%; min-height: clamp(52px, 10svh, 84px); padding-inline: 16px; }
+}
+/* 短竖屏裁切后，月影会落在留言右侧。 */
+@media (max-width: 559px) and (min-aspect-ratio: 1/2) and (max-aspect-ratio: 2/3) {
+  html[data-theme="dark"] .lunaria-home .site-foot:has([data-latest-summary]:not([hidden])) {
+    background-image: linear-gradient(to right, rgb(10 14 24 / 68%) 42%, rgb(10 14 24 / 90%) 78%);
+  }
+}
+@media (max-height: 480px) {
+  .lunaria-home .site-foot { min-height: 46px; }
+  .lunaria-home .poem-stage { font-size: clamp(18px, (100svh - var(--head-height) - 72px) / 10.14, 26px); }
 }

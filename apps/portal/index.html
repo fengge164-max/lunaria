@@ -33,6 +33,12 @@
             <a href="/account/?mode=register" data-moon-register>注册</a>
             <button type="button" data-moon-logout hidden>退出</button>
             <a href="/admin/" data-moon-admin hidden>后台</a>
+            <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题">
+              <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg>
+              <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+              <span class="theme-moon">切换至浅色模式</span>
+              <span class="theme-sun">切换至深色模式</span>
+            </button>
             <p class="site-error" data-moon-error role="alert"></p>
           </div>
         </div>
@@ -43,12 +49,12 @@
         <a href="/tv/">STAR TV</a>
         <a href="/tools/">其他工具</a>
         <a href="/daily/">AI日报</a>
-        <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
       </nav>
     </div>
   </header>
   <main class="page-width poem-stage">
     <h1 class="poem"><span>醉后不知天在水</span><span>满船清梦压星河</span></h1>
+    <p class="poem-credit"><cite>题青草湖</cite><span class="poem-seal">唐珙</span></p>
   </main>
   <footer class="page-width site-foot"><a href="/comments/"><span data-latest-label>最新留言</span><span data-latest-summary hidden></span></a></footer>
   </div>
