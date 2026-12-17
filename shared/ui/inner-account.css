@@ -2,6 +2,13 @@
   width: min(340px, 84vw);
   overflow-wrap: anywhere;
 }
+#account-auth-title {
+  font-size: 38px;
+  line-height: 1.26;
+  letter-spacing: .075em;
+  text-indent: .075em;
+}
+.login .note { margin-top: 18px; font-size: 15px; line-height: 1.65; letter-spacing: .02em; }
 .fields { margin-top: clamp(27px, 4 * var(--vh), 39px); text-align: left; }
 .field + .field { margin-top: 20px; }
 .field label {
@@ -40,8 +47,10 @@
 .login .primary {
   width: 100%;
   margin-top: 29px;
-  letter-spacing: .24em;
-  text-indent: .24em;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: .045em;
+  text-indent: 0;
 }
 .join {
   margin-top: 21px;
@@ -69,6 +78,8 @@
 
 @media (max-width: 559px) {
   .login { width: min(81vw, 340px); }
+  #account-auth-title { font-size: 33px; }
+  .login .note { margin-top: 15px; font-size: 14px; }
   .fields { margin-top: 30px; }
   .field + .field { margin-top: 19px; }
 

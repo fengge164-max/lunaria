@@ -14,7 +14,7 @@
   --title: #edf1f6;
   --brand-ink: #e0e4e6;
   --nav-ink: #adb5c1;
-  --signature: #87909f;
+  --signature: #a2aec2;
   --panel: #151c2a;
   --hover: #ffffff0e;
   --focus: #b8d4ff;
@@ -115,9 +115,6 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .inner-night #splash { display: none; } }
 
 .inner-head {
-  --brand: clamp(14px, 1.13vw, 21px);
-  --nav: clamp(13px, 1.05vw, 19px);
-  --gap: 2.34vw;
   position: relative;
   z-index: 2;
   display: flex;
@@ -128,7 +125,7 @@ svg { display: block; }
   width: 81.1%;
   min-height: max(52px, 9.5 * var(--vh));
   margin-inline: auto;
-  font: 400 var(--brand)/1.5 WenKaiHome, var(--kai);
+  font: 400 18px/1.35 WenKaiHome, var(--kai);
   color: var(--brand-ink);
 }
 .mast, .mast-name, .room-nav, .room-nav a {
@@ -137,25 +134,29 @@ svg { display: block; }
   min-height: 44px;
   white-space: nowrap;
 }
-.mast { gap: .82em; }
-.mast-name { gap: .7em; letter-spacing: .08em; }
+.mast { gap: 10px; }
+.mast-name { gap: 10px; letter-spacing: .065em; }
 .mast-name small {
-  margin-top: .28em;
-  font: 500 max(9px, .67em)/1.2 system-ui, sans-serif;
-  letter-spacing: .15em;
+  margin-top: 1px;
+  font: 500 10.5px/1 system-ui, sans-serif;
+  letter-spacing: .16em;
   color: var(--signature);
   text-transform: uppercase;
 }
-.room-nav { gap: var(--gap); color: var(--nav-ink); font-size: var(--nav); letter-spacing: .026em; }
+.room-nav { gap: 34px; color: var(--nav-ink); font-size: 16px; letter-spacing: .025em; }
+.room-nav a:is([href="/tv"], [href="/tv/"]) {
+  font: 500 14px/1.35 system-ui, sans-serif;
+  letter-spacing: .068em;
+}
 .room-nav a[aria-current] { position: relative; color: var(--brand-ink); }
 .room-nav a[aria-current]::after {
   content: '';
   position: absolute;
   left: 50%;
-  top: calc(50% + .82em);
+  top: calc(50% + 13px);
   transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   background: currentColor;
   opacity: .8;
   border-radius: 50%;
@@ -167,18 +168,24 @@ svg { display: block; }
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-inline: calc(.92em - 22px);
+  margin-inline: -6px;
   color: var(--nav-ink);
   border-radius: 50%;
 }
 .moon-entry::before {
   content: '';
   position: absolute;
-  inset: calc(22px - .92em);
+  inset: 6px;
   border-radius: inherit;
   border: 1px solid var(--edge);
 }
-.moon-entry svg { width: .86em; fill: currentColor; }
+.moon-entry svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  stroke: none;
+  transform: translate(-.4px, -.4px);
+}
 .moon-entry[aria-expanded="true"], .moon-entry:hover, .room-nav a:hover { color: var(--title); }
 .moon-panel {
   position: absolute;
@@ -245,26 +252,28 @@ h1 {
 }
 @media (max-width: 800px) {
   .inner-head { width: 88.72%; }
-  .room-nav a[aria-current]::after { width: 4px; height: 4px; }
 }
-@media (max-width: 559px) {
+@media (560px <= width < 640px) {
+  .room-nav { gap: clamp(10px, 30vw - 158px, 34px); }
+}
+@media (width < 560px) {
   .inner-head {
-    --brand: clamp(14px, 4.1vw, 21px);
-    --nav: clamp(12px, 3.59vw, 19px);
-    --gap: 4.6vw;
+    font-size: 17px;
     min-height: max(14.6 * var(--vh), 110px);
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
-    gap: max(0px, 3.55vw - (44px - 1.84 * var(--brand)) / 2);
+    gap: max(0px, 3.55vw - 6px);
   }
+  .mast-name { gap: 9px; }
+  .mast-name small { font-size: 10px; letter-spacing: .15em; }
+  .room-nav a:is([href="/tv"], [href="/tv/"]) { font-size: 13px; }
   .room-nav {
-    align-self: stretch;
+    width: 100%;
     min-height: clamp(46px, 12.3vw, 64px);
-    margin-right: -5.64vw;
-    padding-right: 12px;
-    flex-wrap: wrap;
-    row-gap: 0;
+    justify-content: space-between;
+    gap: 0;
+    font-size: 15px;
     border-block: 1px solid var(--edge);
   }
   main { padding: 72px 0 42px; }

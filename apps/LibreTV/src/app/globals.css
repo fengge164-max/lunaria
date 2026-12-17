@@ -314,6 +314,36 @@ body { font-family: var(--station-font); }
 @media (max-width: 350px) {
   .station-icon-button { width: 24px; }
 }
+
+/* Only the film catalogue uses this toolbar sizing. Live and About share the base header. */
+body:has(.station-film-search) .station-back { gap: 9px; font-size: 18px; letter-spacing: .065em; }
+body:has(.station-film-search) .station-back svg { width: 20px; height: 20px; }
+body:has(.station-film-search) .station-actions { gap: 9px; }
+body:has(.station-film-search) .station-live-nav { justify-content: center; font-size: 14px; letter-spacing: .045em; }
+body:has(.station-film-search) .station-nav-divider { margin-inline: 3px; }
+body:has(.station-film-search) .station-icon-button svg { width: 17px; height: 17px; }
+@media (width < 768px) {
+  body:has(.station-film-search) .station-toolbar-row {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding-inline: 16px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  body:has(.station-film-search) .station-back { gap: 7px; font-size: 16.5px; letter-spacing: .045em; }
+  body:has(.station-film-search) .station-back svg { width: 18px; height: 18px; }
+  body:has(.station-film-search) .station-actions { gap: 6px; margin-inline-start: 0; }
+  body:has(.station-film-search) .station-live-nav { width: 50px; height: 34px; padding: 0; }
+  body:has(.station-film-search) .station-nav-divider { margin-inline: 1px; }
+  body:has(.station-film-search) .station-icon-button { width: 34px; height: 34px; border-radius: 50%; }
+  body:has(.station-film-search) .station-icon-button svg { width: 16px; height: 16px; }
+}
+@media (width < 352px) {
+  body:has(.station-film-search) .station-toolbar-row { padding-inline: 8px; gap: 4px; }
+  body:has(.station-film-search) .station-actions { gap: 3px; }
+}
+
 .station-main { width: min(calc(100% - 32px), var(--station-width)); margin-inline: auto; padding-block: 12px 40px; }
 .station-search {
   position: relative;
@@ -450,13 +480,14 @@ body.lunaria-splash { background: transparent; }
 .lunaria-splash .station-film-search h1 {
   margin: 0 0 26px;
   color: rgb(var(--station-ui-ink) / .94);
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: .06em;
+  font-family: 'LXGW WenKai Screen', 'LXGW WenKai', 'Kaiti SC', 'KaiTi', serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: .045em;
+  text-align: center;
 }
 .lunaria-splash .station-film-search.station-search-compact h1 {
   margin-bottom: 16px;
-  font-size: 21px;
 }
 .lunaria-splash .station-film-search .catalog-field {
   width: min(420px, 100%);
@@ -480,9 +511,9 @@ body.lunaria-splash { background: transparent; }
   background: rgb(var(--station-ui-ink) / .055);
   outline: none;
 }
-.lunaria-splash .station-film-search .catalog-input input { font-size: 13.5px; }
+.lunaria-splash .station-film-search .catalog-input :is(input, .catalog-submit) { font-size: 14px; line-height: 20px; }
 .lunaria-splash .station-film-search .catalog-input input::placeholder { color: rgb(var(--station-ui-ink) / .40); }
-.lunaria-splash .station-film-search .catalog-glass { width: 22px; height: 22px; color: rgb(var(--station-ui-ink) / .48); }
+.lunaria-splash .station-film-search .catalog-glass { color: rgb(var(--station-ui-ink) / .48); }
 .lunaria-splash .station-film-search .catalog-submit {
   height: 32px;
   min-height: 0;
@@ -491,12 +522,15 @@ body.lunaria-splash { background: transparent; }
   border-radius: 999px;
   background: rgb(var(--station-ui-ink) / .11);
   color: rgb(var(--station-ui-ink) / .92);
-  font-size: 12.5px;
   font-weight: 500;
 }
 .lunaria-splash .station-film-search .catalog-submit:hover { background: rgb(var(--station-ui-ink) / .17); }
 .station-film-search :is(a, button, input) { transition: all .2s ease; }
 @media (width < 768px) {
+  .lunaria-splash .station-film-search h1 { font-size: 24px; }
+  /* Keep the 16px touch input guard while matching the smaller placeholder and button. */
+  .lunaria-splash .station-film-search .catalog-input input::placeholder,
+  .lunaria-splash .station-film-search .catalog-input :is(input, .catalog-submit) { font-size: 13.5px; }
   .lunaria-splash .station-film-search { width: 92vw; padding: 36px 22px 32px; border-radius: 28px; }
   .lunaria-splash .station-film-search.station-search-compact { width: 100%; padding: 20px 18px; border-radius: 22px; }
 }

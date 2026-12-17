@@ -27,11 +27,20 @@
 .planet { fill: var(--paper); }
 .craters { stroke: var(--paper); opacity: .3; }
 
+#catalog-title, #date-title {
+  font-size: 44px;
+  line-height: 1.26;
+  letter-spacing: .075em;
+  text-indent: .075em;
+}
+.tools .note { margin-top: 18px; font-size: 15px; line-height: 1.65; letter-spacing: .02em; }
+.tools .primary { font-size: 16px; line-height: 1.4; letter-spacing: .045em; text-indent: 0; }
+
 /* 星象仪与目录 */
 .catalog { width: min(88.72vw, 520px); }
 .orrery {
   width: min(100%, 390px, 46 * var(--vh));
-  margin-bottom: clamp(18px, 3 * var(--vh), 32px);
+  margin-bottom: 23px;
 }
 .catalog-list {
   margin: clamp(30px, 4.6 * var(--vh), 48px) 0 0;
@@ -79,11 +88,9 @@
 .catalog-frame { display: block; width: 100%; height: clamp(340px, 65 * var(--vh), 760px); border: 0; background: var(--paper); }
 .catalog:has(.catalog-embed[open]) { width: min(88.72vw, 1080px); }
 #tools-retry { margin-top: 24px; padding-inline: 30px; }
-#tools-state:not(:empty) { margin-top: 32px; }
 
 /* 月相历 */
 #date-tool { width: min(88.72vw, 452px); }
-#date-title { font-size: clamp(32px, 4.6 * var(--vh), 42px); }
 .phases { width: min(100%, 420px); margin-top: clamp(22px, 3.5 * var(--vh), 38px); }
 #date-result {
   display: block;
@@ -94,17 +101,28 @@
   --digits: clamp(54px, 7.7 * var(--vh), 76px);
   min-height: calc(1.16 * var(--digits));
 }
+#date-result:has(strong) {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+}
+#date-result span { justify-self: start; transform: translateY(6px); }
+#date-result span:first-child { justify-self: end; }
+/* 反向日期的长提示独占一行，数字仍与满月同轴。 */
+#date-result span.reversed { grid-column: 1 / -1; justify-self: center; transform: none; }
 #date-result strong {
-  display: inline-block;
+  grid-column: 2;
   font: 400 var(--digits)/1.16 Manrope, var(--ui);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.035em;
-  margin: 0 .12em;
+  letter-spacing: 0;
+  margin: 0;
 }
+#date-result strong.long { font-size: min(var(--digits), 9vw, 48px); }
 #date-result:empty::before { content: '—'; color: var(--quiet); line-height: calc(1.16 * var(--digits)); }
-#date-form { margin-top: clamp(24px, 4 * var(--vh), 42px); }
+#date-form { margin-top: 26px; }
 .dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; text-align: left; }
-.dates label { display: grid; min-width: 0; gap: 8px; letter-spacing: .04em; }
+.dates label { display: grid; min-width: 0; gap: 8px; letter-spacing: .025em; font-weight: 400; }
 .dates input {
   width: 100%;
   min-width: 0;
@@ -113,15 +131,25 @@
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--field);
-  font: 400 16px/1.5 var(--ui);
+  font: 400 15px/1.5 var(--ui);
   font-variant-numeric: tabular-nums;
 }
 .dates input:focus { border-color: var(--focus); }
-.dates input::-webkit-calendar-picker-indicator { cursor: pointer; margin: 0; }
+.dates input::-webkit-calendar-picker-indicator {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  opacity: .87;
+  cursor: pointer;
+}
 .lunar { font: 400 15px/20px var(--kai); color: var(--quiet); min-height: 20px; }
-#date-form .primary { width: 100%; margin-top: 26px; letter-spacing: .1em; text-indent: .1em; }
+#date-form .primary { width: 100%; margin-top: 26px; }
 
 @media (max-width: 559px) {
+  #catalog-title, #date-title { font-size: 35px; }
+  .tools .note { margin-top: 15px; font-size: 14px; }
+  .orrery { margin-bottom: 20px; }
   .catalog-entry-head { grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; padding: 17px 5px; }
   .catalog-copy h2 { font-size: 21px; }
   .catalog-action { gap: 6px; }
@@ -130,7 +158,8 @@
   .dates input { padding-inline: 7px; }
   .lunar { font-size: 14px; }
   #date-result { font-size: 18px; --digits: clamp(44px, 14vw, 58px); }
-  #date-result strong { max-width: 100%; }
+  #date-result:has(strong) { gap: 11px; }
+  #date-result span { transform: translateY(4px); }
 }
 @media (max-width: 379px) {
   #tools { padding-block: 32px; }
@@ -140,8 +169,8 @@
   .lunar { grid-area: 1 / 2; align-self: center; }
 }
 @media (max-height: 730px) {
-  .orrery { width: min(100%, 295px); margin-bottom: 16px; }
+  .orrery { width: min(100%, 295px); }
   .catalog-list { margin-top: 24px; }
   .phases { width: min(85%, 320px); margin-top: 18px; }
-  #date-form, #date-form .primary { margin-top: 18px; }
+  #date-form .primary { margin-top: 18px; }
 }

@@ -19,9 +19,15 @@ function calculate() {
     dateResult.replaceChildren();
     return;
   }
+  const prefix = document.createElement('span');
+  prefix.textContent = days < 0 ? '结束日比起始日早 ' : '相隔 ';
+  if (days < 0) prefix.className = 'reversed';
   const number = document.createElement('strong');
   number.textContent = Math.abs(days);
-  dateResult.replaceChildren(days < 0 ? '结束日比起始日早 ' : '相隔 ', number, ' 天');
+  if (number.textContent.length > 5) number.className = 'long';
+  const unit = document.createElement('span');
+  unit.textContent = ' 天';
+  dateResult.replaceChildren(prefix, number, unit);
 }
 
 form.addEventListener('input', () => dateResult.replaceChildren());
@@ -39,7 +45,13 @@ if (lunar.resolvedOptions().calendar === 'chinese') {
   const digits = '一二三四五六七八九十';
   function lunarDate(input) {
     if (!Number.isFinite(input.valueAsNumber)) return '';
-    const parts = lunar.formatToParts(input.valueAsNumber);
+    let parts;
+    try {
+      parts = lunar.formatToParts(input.valueAsNumber);
+    } catch {
+      // 部分浏览器的农历支持范围小于日期输入范围。
+      return '';
+    }
     const month = parts.find(part => part.type === 'month')?.value;
     const day = Number(parts.find(part => part.type === 'day')?.value);
     if (!month || !(day >= 1 && day <= 30)) return '';

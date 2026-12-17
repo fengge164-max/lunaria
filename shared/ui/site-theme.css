@@ -126,8 +126,6 @@ html[data-theme] {
   --nav-text: rgb(255 255 255 / .74);
   --nav-title: rgb(255 255 255 / .94);
   --nav-signature: rgb(255 255 255 / .60);
-  --nav-size: clamp(16px, .72vw, 18px);
-  --nav-gap: clamp(20px, 2.6vw, 44px);
 }
 html[data-theme="light"] {
   --nav-text: var(--theme-muted);
@@ -175,25 +173,42 @@ html[data-theme] header :is(.mast-name, .brand, .account-brand, .sitebar > a[hre
   letter-spacing: .02em;
   color: var(--nav-signature);
 }
-html[data-theme] header :is(.moon-entry,.brand,.account-brand,.mast-name,.sitebar > a[href="/"]) > svg {
+html[data-theme] header :is(.brand,.account-brand,.mast-name,.sitebar > a[href="/"]) > svg {
   width: 26px;
   height: 26px;
+}
+html[data-theme] .site-head .mast .mast-name {
+  font: 400 18px/1.35 var(--nav-font);
+  letter-spacing: .065em;
+  gap: 10px;
+}
+html[data-theme="dark"] .site-head .mast { --nav-signature: #a2aec2; }
+html[data-theme] .site-head .mast .mast-name small {
+  margin-top: 1px;
+  font: 500 10.5px/1 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
 }
 html[data-theme] header .room-nav {
   display: flex;
   align-items: center;
-  gap: var(--nav-gap);
-  font: 400 var(--nav-size)/1.5 var(--nav-font);
-  letter-spacing: .065em;
+  gap: 34px;
+  font: 400 16px/1.35 var(--nav-font);
+  letter-spacing: .025em;
 }
 html[data-theme] header .room-nav > a {
   display: inline-flex;
+  font: inherit;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   color: var(--nav-text);
   white-space: nowrap;
   text-decoration: none;
+}
+html[data-theme] header .room-nav > a:is([href="/tv"], [href="/tv/"]) {
+  font: 500 14px/1.35 system-ui, sans-serif;
+  letter-spacing: .068em;
 }
 html[data-theme] header .room-nav > a:is([aria-current="page"],[aria-current="location"]) {
   position: relative;
@@ -204,17 +219,14 @@ html[data-theme] header .room-nav > a:is([aria-current="page"],[aria-current="lo
   content: "";
   position: absolute;
   pointer-events: none;
-  left: calc(50% - .0325em);
-  top: calc(50% + .82em);
+  left: 50%;
+  top: calc(50% + 13px);
   transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: currentColor;
   opacity: .8;
-}
-@media (max-width: 800px) {
-  html[data-theme] header .room-nav > a:is([aria-current="page"],[aria-current="location"])::after { width: 4px; height: 4px; }
 }
 html[data-theme] header:is(.site-head, .masthead, .account-head, .sitebar) [data-theme-toggle] {
   display: inline-grid;
@@ -241,7 +253,6 @@ html[data-theme] header :is(.room-nav a, [data-theme-toggle], .moon-entry, .mast
   html[data-theme] { --site-width: calc(100% - 2 * clamp(16px, 5vw, 24px)); }
 }
 @media (max-width: 800px) {
-  html[data-theme] { --nav-size: 14px; }
   html[data-theme] body:not(.admin-shell) :is(header.masthead, header.account-head, header.sitebar, .site-head > .head-inner) { min-height: 110px; }
   html[data-theme] :is(header.masthead, header.account-head, header.sitebar, .site-head > .head-inner):has(.room-nav) {
     flex-direction: column;
@@ -254,8 +265,7 @@ html[data-theme] header :is(.room-nav a, [data-theme-toggle], .moon-entry, .mast
   html[data-theme] header .room-nav {
     width: min(100%, 26rem);
     justify-content: space-between;
-    gap: 0 8px;
-    letter-spacing: .025em;
+    gap: 0;
     align-self: center;
   }
   html[data-theme] header .room-nav [data-theme-toggle] {
@@ -266,7 +276,12 @@ html[data-theme] header :is(.room-nav a, [data-theme-toggle], .moon-entry, .mast
   html[data-theme] header :is(.mast-name, .brand, .account-brand, .sitebar > a[href="/"] b) { font-size: 18px; }
   html[data-theme] .admin-shell .head-inner { flex-wrap: wrap; gap: 6px; padding-block: 10px; }
 }
-@media (max-width: 359px) {
-  html[data-theme] body:not(.admin-shell) :is(header.masthead, header.account-head, header.sitebar, .site-head > .head-inner) { min-height: 154px; }
-  html[data-theme] header .room-nav { display: grid; grid-template-columns: 1fr 1fr; }
+@media (360px <= width < 560px) {
+  .comments-page .site-head { --site-width: calc(100% - 40px); }
+}
+@media (width < 560px) {
+  html[data-theme] .site-head .mast .mast-name { font-size: 17px; gap: 9px; }
+  html[data-theme] .site-head .mast .mast-name small { font-size: 10px; letter-spacing: .15em; }
+  html[data-theme] header .room-nav { width: 100%; font-size: 15px; }
+  html[data-theme] header .room-nav > a:is([href="/tv"], [href="/tv/"]) { font-size: 13px; }
 }

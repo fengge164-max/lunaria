@@ -139,8 +139,8 @@
 }
 .comments-page .comment-head .site-title {
   font-family: 'Zhi Mang Xing', var(--literary);
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
-  letter-spacing: .12em;
+  font-size: 52px;
+  letter-spacing: .035em;
   text-shadow: 0 0 24px rgba(200, 180, 255, .12);
 }
 @media (max-width: 800px) {
@@ -149,16 +149,22 @@
 .comment-width { width: min(calc(100% - 2.5rem), 43rem); margin-inline: auto; }
 .comment-width > * + * { margin-block-start: 1rem; }
 .comment-head { display: grid; gap: .6rem; }
-.comment-head p { margin: 0; color: var(--site-muted); }
+.comment-head p { margin: 0; color: var(--site-muted); font-size: 15px; }
 .comment-thread { border-block-start: 1px solid #ffffff2e; padding-block: 1.4rem; }
 .comment-thread:last-child { border-block-end: 1px solid #ffffff2e; }
 .comment-entry:focus { outline: 2px solid var(--site-text); outline-offset: .22rem; }
 .comment-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; }
 .comment-meta > * { overflow-wrap: anywhere; }
-.comment-name { font-weight: 600; }
+.comment-name { font-size: 16px; font-weight: 600; }
 .comment-station { color: var(--site-text); border: 1px solid var(--site-line); border-radius: 999px; padding-inline: .55em; font-size: .8rem; }
-.comment-time, .comment-reply-to, .comment-deleted { color: var(--site-muted); font-size: .875rem; }
+.comment-time { color: var(--site-muted); font: 400 13px/1.55 system-ui, sans-serif; }
+.comment-reply-to, .comment-deleted { color: var(--site-muted); font-size: .875rem; }
 .comment-body { margin: .65rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comments-page .comment-body { line-height: 1.85; letter-spacing: .025em; }
+@media (width < 560px) {
+  .comments-page .comment-head .site-title { font-size: 36px; }
+  .comment-time { font-size: 12.5px; }
+}
 .comment-replies {
   list-style: none;
   margin: .75rem 0 0;
@@ -183,6 +189,7 @@
 .comment-form .site-button { justify-self: start; }
 .comment-form .comment-actions { justify-content: end; }
 .comment-inline { margin-block-start: .65rem; }
+.comments-page .comment-action { font-size: 14px; }
 .comment-action {
   min-height: 44px;
   padding: .3rem .65rem;
