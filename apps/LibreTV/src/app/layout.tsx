@@ -47,7 +47,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="lunaria-splash">
         <canvas id="splash" className="lunaria-canvas" aria-hidden="true" />
-        <script type="module" src={tvPath('/lunaria/splash.js')} defer />
+        {/* The shared module starts its one-shot intro on import. */}
+        <script type="module">{`
+          const motion = matchMedia('(prefers-reduced-motion: reduce)');
+          function startSplash() {
+            if (document.hidden || motion.matches) return;
+            document.removeEventListener('visibilitychange', startSplash);
+            motion.removeEventListener('change', startSplash);
+            import(${JSON.stringify(tvPath('/lunaria/splash.js'))});
+          }
+          document.addEventListener('visibilitychange', startSplash);
+          motion.addEventListener('change', startSplash);
+          startSplash();
+        `}</script>
         <Providers>{children}</Providers>
       </body>
     </html>

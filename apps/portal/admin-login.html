@@ -1,41 +1,65 @@
 <!doctype html>
-<html lang="zh-CN" class="site-account-page">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script src="/ui/site-theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101017">
-  <title>小站账号 · 星月小筑</title>
-  <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css">
-  <link rel="stylesheet" href="/ui/theme.css">
-  <link rel="stylesheet" href="/ui/site.css">
-  <link rel="stylesheet" href="/ui/night-room.css">
-  <script type="module" src="/ui/splash.js"></script>
-  <script type="module" src="/ui/site-auth.js"></script>
-  <link rel="stylesheet" href="/ui/site-theme.css">
+  <meta name="theme-color" content="#090d17">
+  <title>登录小站 · 星月小筑</title>
+  <script src="/ui/site-theme.js"></script>
+  <link rel="stylesheet" href="/ui/inner-night.css">
+  <link rel="stylesheet" href="/ui/inner-account.css">
 </head>
-<body class="site-ui lunaria-splash">
-  <canvas id="splash" class="lunaria-canvas" aria-hidden="true"></canvas>
-  <header class="account-head">
-    <a class="account-brand" href="/" aria-label="星月小筑首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><span>星月小筑</span> <i lang="en">Lunaria</i></a>
-    <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
-  </header>
-  <main class="account-main" data-account-page>
-    <div class="account-intro">
-      <h1 class="site-title">小站账号</h1>
-      <p data-account-intro>登录后，即可在小站留言和回复。</p>
+<body class="inner-night">
+  <div class="first-view">
+    <div class="night-scene" aria-hidden="true">
+      <canvas id="night-sky"></canvas>
+      <canvas id="night-lake"></canvas>
     </div>
-    <section class="account-shell" aria-labelledby="account-auth-title">
-      <h2 id="account-auth-title" class="site-title" data-auth-title>登录</h2>
-      <div data-auth-form></div>
-      <div class="account-session" data-account-session hidden>
-        <p data-account-user></p>
-        <button class="site-button" type="button" data-account-logout>退出登录</button>
-        <p class="site-error" data-account-error role="alert"></p>
-      </div>
-      <noscript><p>登录需要启用 JavaScript。</p></noscript>
-    </section>
-  </main>
+    <header class="inner-head">
+      <a class="mast-name" href="/">星月小筑<small lang="en">LUNARIA</small></a>
+    </header>
+    <main data-account-page>
+      <section class="login" aria-labelledby="account-auth-title">
+        <h1 id="account-auth-title" data-auth-title>登录小站</h1>
+        <form method="post" data-auth-form aria-labelledby="account-auth-title" hidden>
+          <p class="note" data-account-intro>登录后，即可在小站留言和回复。</p>
+          <div class="fields">
+            <div class="field">
+              <label for="account-auth-title-username">用户名</label>
+              <input id="account-auth-title-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            </div>
+            <div class="field" hidden>
+              <label for="account-auth-title-nickname">昵称</label>
+              <input id="account-auth-title-nickname" name="nickname" autocomplete="nickname" required disabled>
+            </div>
+            <div class="field">
+              <label for="account-auth-title-password">密码</label>
+              <div class="control">
+                <input id="account-auth-title-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+                <button class="eye" type="button" aria-label="显示密码" aria-controls="account-auth-title-password">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12Q5.8 5 12 5t10 7q-3.8 7-10 7T2 12Z"/>
+                    <circle cx="12" cy="12" r="3.2"/>
+                    <path class="slash" d="M3 3 21 21"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p role="alert"></p>
+          <button class="primary" type="submit">登录</button>
+          <p class="join"><span>还没有账号？</span><button type="button">注册</button></p>
+        </form>
+        <div data-account-session hidden>
+          <p class="note" data-account-user></p>
+          <button class="primary" type="button" data-account-logout>退出登录</button>
+          <p data-account-error role="alert"></p>
+        </div>
+        <noscript><p class="note">登录需要启用 JavaScript。</p></noscript>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/ui/inner-night.js"></script>
+  <script type="module" src="/ui/site-auth.js"></script>
 </body>
 </html>

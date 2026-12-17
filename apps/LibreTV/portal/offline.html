@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d17">
+  <title>暂时连不上 STAR TV · 星月小筑</title>
+  <script src="/ui/site-theme.js"></script>
+  <link rel="stylesheet" href="/ui/inner-night.css">
+  <link rel="stylesheet" href="/ui/inner-watch.css">
+</head>
+<body class="inner-night tv">
+  <div class="first-view">
+    <div class="night-scene" aria-hidden="true">
+      <canvas id="night-sky"></canvas>
+      <canvas id="night-lake"></canvas>
+    </div>
+    <header class="inner-head">
+      <a class="mast-name" href="/">星月小筑<small lang="en">LUNARIA</small></a>
+    </header>
+    <main>
+      <section class="cinema">
+        <svg class="constellation" viewBox="0 0 400 172" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="halo">
+              <stop stop-color="#eef7ff"/><stop offset=".22" stop-color="#d1e4ff" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#92bcff" stop-opacity="0"/>
+            </radialGradient>
+            <g id="pin" fill="#edf5ff"><circle r="6" fill="url(#halo)"/><circle r="1.5"/></g>
+            <g id="spark" fill="#f4faff">
+              <circle r="15" fill="url(#halo)"/>
+              <path d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11"/>
+            </g>
+          </defs>
+          <g stroke="#c2d7f5" fill="none" stroke-width="1.2" stroke-linejoin="round">
+            <path opacity=".8" d="M158 17 198 54 249 10M129 65 140 54H260L271 65V134L260 145H140L129 134Z M166 145 150 161M234 145 250 161"/>
+            <path opacity=".56" d="M142 79 151 68H222L232 78V121L222 131H151L142 121Z M244 113H258M244 119H258M244 125H258"/>
+            <path opacity=".28" d="M129 65 151 68 198 54 222 68 260 54 251 81 271 65M232 78 251 98 271 134 232 121 260 145M129 134 151 131 166 145 222 131 234 145"/>
+            <circle cx="251" cy="81" r="6"/><circle cx="251" cy="98" r="4"/>
+            <path fill="#dceaff" fill-opacity=".12" d="M178 83 206 99 178 115Z"/>
+          </g>
+          <use href="#spark" x="249" y="10"/><use href="#pin" x="158" y="17"/><use href="#pin" x="198" y="54"/>
+          <use href="#pin" x="129" y="65"/><use href="#spark" transform="translate(140 54) scale(.7)"/>
+          <use href="#pin" x="260" y="54"/><use href="#pin" x="271" y="65"/><use href="#pin" x="251" y="81"/>
+          <use href="#pin" x="151" y="68"/><use href="#pin" x="222" y="68"/><use href="#pin" x="232" y="121"/>
+          <use href="#pin" x="178" y="83"/><use href="#spark" x="206" y="99"/><use href="#pin" x="178" y="115"/>
+          <use href="#pin" x="129" y="134"/><use href="#pin" x="151" y="131"/><use href="#pin" x="166" y="145"/>
+          <use href="#pin" x="234" y="145"/><use href="#pin" x="260" y="145"/><use href="#pin" x="271" y="134"/>
+          <use href="#pin" x="150" y="161"/><use href="#pin" x="250" y="161"/>
+          <use href="#spark" transform="translate(83 106) scale(.5)"/><use href="#spark" transform="translate(316 61) scale(.58)"/>
+        </svg>
+        <h1>暂时连不上 <span class="latin" lang="en">STAR TV</span></h1>
+        <div class="actions">
+          <a href=""><span class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6"/></svg>重新连接</span></a>
+          <a href="/">返回首页<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/ui/inner-night.js"></script>
+</body>
+</html>

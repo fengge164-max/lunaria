@@ -1,0 +1,278 @@
+/* 内页共用夜景。首页文楷是子集，只用于站名和导航。 */
+@font-face {
+  font-family: WenKaiHome;
+  src: url('/assets/lxgw-wenkai-tc-home.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --kai: 'Kaiti SC', KaiTi, STKaiti, 'LXGW WenKai Screen', 'Songti SC', SimSun, serif;
+  --ui: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --edge: rgb(195 212 240 / 10%);
+  --quiet: #acb6c6;
+  --paper: #060914;
+  --title: #edf1f6;
+  --brand-ink: #e0e4e6;
+  --nav-ink: #adb5c1;
+  --signature: #87909f;
+  --panel: #151c2a;
+  --hover: #ffffff0e;
+  --focus: #b8d4ff;
+  --action: #e3e9f1;
+  --action-ink: #131d2e;
+  --vh: 1vh;
+  background: var(--paper);
+  color: #e4eaf2;
+  font: 400 17px/1.5 var(--kai);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
+:root[data-theme="light"] {
+  color-scheme: light;
+  color: #20352b;
+  --edge: rgb(32 53 43 / 15%);
+  --quiet: #4c6051;
+  --paper: #f7f5ed;
+  --title: #172d23;
+  --brand-ink: #20352b;
+  --nav-ink: #4c6051;
+  --signature: #627264;
+  --panel: #fffdf8;
+  --hover: #e9eee4;
+  --focus: #34664e;
+  --action: #29463d;
+  --action-ink: #fffef9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+a, button, input, select, textarea { font: inherit; color: inherit; }
+a { text-decoration: none; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+button:disabled { cursor: default; opacity: .6; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* 把水面留白计入最小高度，避免分数像素的行高相加。内容增高时整页自然滚动。 */
+.first-view {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100 * var(--vh));
+  padding-bottom: calc(16 * var(--vh));
+}
+.night-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+/* 背景两层同时就绪才显示，弱网和无脚本时不遮住导航或表单。 */
+.scene-ready .night-scene { visibility: visible; }
+.night-scene canvas { display: block; position: absolute; left: 0; width: 100%; }
+#night-sky {
+  top: 0;
+  height: 84%;
+  mask-image: linear-gradient(#000e 72%, #000);
+}
+#night-lake { bottom: 0; height: 16%; }
+.night-scene::after {
+  content: '';
+  position: absolute;
+  inset: calc(84% - 14px) 0 auto;
+  height: 28px;
+  background: rgb(147 174 212 / 5%);
+  backdrop-filter: blur(2.5px);
+  mask-image: linear-gradient(transparent, #0007 35%, #000 50%, #0007 65%, transparent);
+}
+/* display:none 使 night-scene.js 的 ResizeObserver 读到零尺寸并停止请求帧。 */
+[data-theme="light"] .night-scene, .room-open .night-scene { display: none; }
+
+/* 与首页相同：夜景、泼墨、正文、导航分层。 */
+.inner-night #splash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.inner-night:not(.room-open) #splash { opacity: .62; }
+/* 放映室秒开时，开场的尾迹可越过 iframe 淡出，不遮挡导航。 */
+.room-open #splash { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .room-open #splash.ink-exit { display: block; z-index: 1; animation: ink-exit 700ms ease-out both; }
+}
+@keyframes ink-exit { from { opacity: .78; } to { opacity: 0; } }
+[data-theme="light"] .inner-night #splash { display: none; }
+@media (prefers-reduced-motion: reduce) { .inner-night #splash { display: none; } }
+
+.inner-head {
+  --brand: clamp(14px, 1.13vw, 21px);
+  --nav: clamp(13px, 1.05vw, 19px);
+  --gap: 2.34vw;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 81.1%;
+  min-height: max(52px, 9.5 * var(--vh));
+  margin-inline: auto;
+  font: 400 var(--brand)/1.5 WenKaiHome, var(--kai);
+  color: var(--brand-ink);
+}
+.mast, .mast-name, .room-nav, .room-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.mast { gap: .82em; }
+.mast-name { gap: .7em; letter-spacing: .08em; }
+.mast-name small {
+  margin-top: .28em;
+  font: 500 max(9px, .67em)/1.2 system-ui, sans-serif;
+  letter-spacing: .15em;
+  color: var(--signature);
+  text-transform: uppercase;
+}
+.room-nav { gap: var(--gap); color: var(--nav-ink); font-size: var(--nav); letter-spacing: .026em; }
+.room-nav a[aria-current] { position: relative; color: var(--brand-ink); }
+.room-nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% + .82em);
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  opacity: .8;
+  border-radius: 50%;
+}
+.moon-menu { position: relative; }
+.moon-entry {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: calc(.92em - 22px);
+  color: var(--nav-ink);
+  border-radius: 50%;
+}
+.moon-entry::before {
+  content: '';
+  position: absolute;
+  inset: calc(22px - .92em);
+  border-radius: inherit;
+  border: 1px solid var(--edge);
+}
+.moon-entry svg { width: .86em; fill: currentColor; }
+.moon-entry[aria-expanded="true"], .moon-entry:hover, .room-nav a:hover { color: var(--title); }
+.moon-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1;
+  width: min(180px, 80vw);
+  max-height: calc(100 * var(--vh) - 82px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  font: 400 14px/1.5 var(--ui);
+}
+.moon-panel :is(a, button) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 7px;
+}
+.moon-panel :is(a, button):is(:hover, :focus-visible) { background: var(--hover); }
+:root[data-theme="light"] .to-light, :root:not([data-theme="light"]) .to-dark { display: none; }
+
+main {
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-width: 0;
+  padding: 48px 0 max(48px, 7 * var(--vh));
+  font: 400 15px/1.5 var(--ui);
+}
+h1 {
+  font: 400 clamp(42px, 5.4 * var(--vh), 52px)/1.2 var(--kai);
+  letter-spacing: .1em;
+  text-indent: .1em;
+  color: var(--title);
+}
+.note { margin-top: 11px; color: var(--quiet); font-size: 14px; letter-spacing: .025em; line-height: 24px; }
+.latin { font: inherit; letter-spacing: .045em; white-space: nowrap; }
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  background: var(--action);
+  color: var(--action-ink);
+}
+.primary:hover:not(:disabled) { filter: brightness(1.06); }
+.primary:active:not(:disabled) { filter: brightness(.94); }
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 800px) {
+  .inner-head { width: 88.72%; }
+  .room-nav a[aria-current]::after { width: 4px; height: 4px; }
+}
+@media (max-width: 559px) {
+  .inner-head {
+    --brand: clamp(14px, 4.1vw, 21px);
+    --nav: clamp(12px, 3.59vw, 19px);
+    --gap: 4.6vw;
+    min-height: max(14.6 * var(--vh), 110px);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: max(0px, 3.55vw - (44px - 1.84 * var(--brand)) / 2);
+  }
+  .room-nav {
+    align-self: stretch;
+    min-height: clamp(46px, 12.3vw, 64px);
+    margin-right: -5.64vw;
+    padding-right: 12px;
+    flex-wrap: wrap;
+    row-gap: 0;
+    border-block: 1px solid var(--edge);
+  }
+  main { padding: 72px 0 42px; }
+  h1 { font-size: clamp(36px, 10.7vw, 44px); }
+  #night-lake { mask-image: linear-gradient(#000 21%, #000d 52%, #0004 100%); }
+}
+@media (max-height: 730px) { main { padding-block: 35px; } }
+
+.room-open .first-view { height: calc(100 * var(--vh)); min-height: 0; padding: 0; }
+.room-open main { display: block; flex: 1 1 0; min-height: 0; padding: 0; }
+.room-open main > iframe { display: block; width: 100%; height: 100%; border: 0; }

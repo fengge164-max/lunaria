@@ -1,0 +1,43 @@
+.daily-issue { width: min(92vw, 480px); }
+.daily-atlas {
+  display: block;
+  width: min(100%, 400px, 47 * var(--vh));
+  height: auto;
+  margin: 0 auto clamp(23px, 3.7 * var(--vh), 42px);
+  color: #d2e3fc;
+  fill: currentColor;
+}
+.daily-atlas use[href="#star"] { color: #f4f8ff; }
+[data-theme="light"] .daily-atlas { color: var(--quiet); }
+[data-theme="light"] .daily-atlas use[href="#star"] { color: var(--title); }
+.daily-issue h1 {
+  font-size: clamp(32px, min(10vw, 5.4 * var(--vh)), 52px);
+  letter-spacing: .065em;
+  text-indent: .065em;
+}
+.daily-issue .note { margin-top: 14px; text-wrap: balance; }
+.daily-issue .note > span { display: inline-block; }
+.daily-retry {
+  width: 158px;
+  gap: 10px;
+  margin-top: clamp(28px, 4 * var(--vh), 40px);
+  letter-spacing: .04em;
+}
+.daily-retry .icon { width: 18px; height: 18px; stroke-width: 1.7; }
+.daily-retry[aria-busy="true"] { cursor: progress; }
+
+@media (max-width: 559px) {
+  .daily-atlas { width: min(88vw, 355px); margin-bottom: 26px; }
+  .daily-issue .note > span { display: block; }
+  .daily-retry { width: 143px; height: 46px; }
+}
+@media (max-height: 730px) {
+  .daily-atlas { width: min(78vw, 315px); margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daily-atlas use[href="#star"] { animation: daily-glimmer 4.8s ease-in-out infinite; }
+  .daily-atlas use[href="#star"]:nth-of-type(even) { animation-delay: -2.4s; }
+  .daily-retry[aria-busy="true"] .icon { animation: daily-turn 1s linear infinite; }
+}
+@keyframes daily-glimmer { 50% { opacity: .6; } }
+@keyframes daily-turn { to { transform: rotate(1turn); } }

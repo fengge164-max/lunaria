@@ -1,24 +1,92 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <script src="/ui/site-theme.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d17">
   <title>AI 发展日报 · 星月小筑</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css"
-    onerror="this.onerror=null;this.href='https://unpkg.com/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css'">
-  <link rel="stylesheet" href="/ui/theme.css">
-  <link rel="stylesheet" href="/ui/night-room.css">
-  <script type="module" src="/ui/splash.js"></script>
-  <link rel="stylesheet" href="/ui/site-theme.css">
+  <script src="/ui/site-theme.js"></script>
+  <link rel="stylesheet" href="/ui/inner-night.css">
+  <link rel="stylesheet" href="/ui/inner-daily.css">
 </head>
-<body class="lunaria-splash lunaria-room">
-  <canvas id="splash" class="lunaria-canvas" aria-hidden="true"></canvas>
-  <header class="sitebar"><a href="/" aria-label="返回星月小筑首页" style="gap:10px;font:400 20px/1.2 'LXGW WenKai Screen','Kaiti SC','KaiTi',serif;letter-spacing:.12em"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><b>星月小筑</b></a><span>AI 发展日报</span><button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button></header>
-  <main class="page">
-    <h1>AI 发展日报</h1>
-    <p>暂时连不上本机的日报服务。请启动本地 AIHOT，等服务就绪后再试。</p>
-    <p><a href="/daily/">重新连接</a></p>
-  </main>
+<body class="inner-night daily">
+  <div class="first-view">
+    <div class="night-scene" aria-hidden="true">
+      <canvas id="night-sky"></canvas>
+      <canvas id="night-lake"></canvas>
+    </div>
+    <header class="inner-head">
+      <a class="mast-name" href="/">星月小筑<small lang="en">LUNARIA</small></a>
+    </header>
+    <main>
+      <section class="daily-issue" aria-labelledby="daily-title">
+        <svg class="daily-atlas" viewBox="0 0 400 178" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="starlight">
+              <stop stop-color="currentColor" stop-opacity=".76"/>
+              <stop offset=".24" stop-color="currentColor" stop-opacity=".26"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </radialGradient>
+            <g id="point">
+              <circle r="6" fill="url(#starlight)"/>
+              <circle r="1.4"/>
+            </g>
+            <g id="star">
+              <circle r="15" fill="url(#starlight)"/>
+              <path d="M0-12Q.7-1 8 0Q.7 1 0 12Q-.7 1-8 0Q-.7-1 0-12Z"/>
+              <circle r="1.7"/>
+            </g>
+            <g id="leaf" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M200 98Q169 73 123 81L106 145Q151 137 200 158" opacity=".85" stroke-width="1.2"/>
+              <path d="M121 89L114 90 96 153Q148 144 200 163M111 101L104 102 88 160Q146 151 196 167H200" opacity=".5"/>
+              <path d="M123 81L149 106 200 98M106 145L149 106 166 146M149 106L168 85" opacity=".19" stroke-dasharray="2 3"/>
+            </g>
+          </defs>
+          <g opacity=".73">
+            <circle cx="28" cy="122" r=".8"/><circle cx="50" cy="54" r="1"/>
+            <circle cx="100" cy="22" r=".9"/><circle cx="75" cy="142" r=".75"/>
+            <circle cx="167" cy="10" r=".7"/><circle cx="217" cy="49" r="1"/>
+            <circle cx="272" cy="38" r=".85"/><circle cx="307" cy="80" r=".7"/>
+            <circle cx="342" cy="137" r=".96"/><circle cx="370" cy="69" r=".8"/>
+          </g>
+          <g stroke="currentColor" fill="none" stroke-linecap="round">
+            <path d="M48 107L81 84 110 96M293 91L327 61 358 94" opacity=".31"/>
+            <path d="M72 112Q143 53 201 33T340 24" stroke-dasharray="1 5" opacity=".53"/>
+            <path d="M200 98Q208 69 234 62L250 27Q213 51 200 98Z" opacity=".56"/>
+            <path d="M200 98L181 64 150 53 136 34M181 64L201 33 234 62 275 57" opacity=".4"/>
+            <path d="M201 52V82M190 33H161M211 27L230 16" opacity=".38"/>
+            <path d="M200 98V158" opacity=".96"/>
+          </g>
+          <use href="#leaf"/><use href="#leaf" transform="translate(400 0) scale(-1 1)"/>
+          <g fill="none" stroke="currentColor" stroke-linecap="round" opacity=".56">
+            <path d="M139 96Q163 95 185 106M136 106Q163 105 185 115M133 116Q161 115 184 125M130 126Q147 125 161 128"/>
+            <path d="M215 106Q238 95 261 96M215 115Q239 105 264 106M216 125Q231 119 244 118M216 135Q231 129 244 128"/>
+            <path d="M254 117L267 116 271 131 264 128 257 133Z"/>
+          </g>
+          <use href="#point" x="48" y="107"/><use href="#point" x="110" y="96"/>
+          <use href="#point" x="136" y="34"/><use href="#point" x="181" y="64"/>
+          <use href="#point" x="234" y="62"/><use href="#point" x="250" y="27"/>
+          <use href="#point" x="275" y="57"/><use href="#point" x="358" y="94"/>
+          <use href="#point" x="123" y="81"/><use href="#point" x="277" y="81"/>
+          <use href="#point" x="106" y="145"/><use href="#point" x="294" y="145"/>
+          <use href="#point" x="88" y="160"/><use href="#point" x="312" y="160"/>
+          <use href="#point" x="200" y="158"/>
+          <use href="#star" transform="translate(81 84) scale(.55)"/>
+          <use href="#star" transform="translate(150 53) scale(.74)"/>
+          <use href="#star" transform="translate(201 33) scale(1.43)"/>
+          <use href="#star" transform="translate(327 61) scale(.64)"/>
+          <use href="#star" x="200" y="98"/>
+        </svg>
+        <h1 id="daily-title"><span class="latin" lang="en">AI</span> 发展日报</h1>
+        <p class="note">暂时连不上日报服务，<span>请先启动本机的 <span class="latin" lang="en">AIHOT</span>。</span></p>
+        <a class="primary daily-retry" href="/daily/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6"/></svg>
+          <span aria-live="polite">重新连接</span>
+        </a>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/ui/inner-night.js"></script>
+  <script type="module" src="/ui/inner-daily.js"></script>
 </body>
 </html>

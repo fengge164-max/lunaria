@@ -1,3 +1,98 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-  <script src="/ui/site-theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>一起看叭 · 星月小筑</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont/style.css" onerror="this.onerror=null;this.href='https://unpkg.com/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css'"><link rel="stylesheet" href="/ui/theme.css"><script defer src="/ui/rooms.js"></script>  <link rel="stylesheet" href="/ui/site-theme.css">
-</head><body class="room-shell"><header class="sitebar"><a href="/" aria-label="返回星月小筑首页" style="gap:10px;font:400 20px/1.2 'LXGW WenKai Screen','Kaiti SC','KaiTi',serif;letter-spacing:.12em"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><b>星月小筑</b></a><button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换亮暗主题"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.1 9.1 0 0 1 9.6 3.1a9.1 9.1 0 1 0 11.3 11.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button></header><main><section class="page" hidden aria-live="polite"><h1>一起看叭</h1><p data-status></p><button hidden>重新连接</button></section><iframe hidden data-service="watch" title="亲友放映室" allow="display-capture; microphone; camera; autoplay; fullscreen; clipboard-write; picture-in-picture" allowfullscreen></iframe></main></body></html>
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d17">
+  <title>一起看叭 · 星月小筑</title>
+  <script src="/ui/site-theme.js"></script>
+  <link rel="stylesheet" href="/ui/inner-night.css">
+  <link rel="stylesheet" href="/ui/inner-watch.css">
+</head>
+<body class="inner-night watch">
+<div class="first-view">
+  <div class="night-scene" aria-hidden="true">
+    <canvas id="night-sky"></canvas>
+    <canvas id="night-lake"></canvas>
+  </div>
+  <header class="inner-head">
+    <a class="mast-name" href="/">星月小筑<small lang="en">LUNARIA</small></a>
+  </header>
+  <main>
+    <section class="cinema">
+      <svg class="constellation" viewBox="0 0 400 172" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="light">
+            <stop stop-color="#eaf6ff" stop-opacity=".31"/><stop offset=".22" stop-color="#c3daff" stop-opacity=".16"/><stop offset="1" stop-color="#accaff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="halo"><stop stop-color="#f4faff" stop-opacity=".92"/><stop offset=".18" stop-color="#d6eaff" stop-opacity=".38"/><stop offset="1" stop-color="#92bcff" stop-opacity="0"/></radialGradient>
+          <g id="pin" fill="#edf5ff"><circle r="5.6" fill="url(#halo)" opacity=".62"/><circle r="1.42"/></g>
+          <g id="spark">
+            <circle r="12" fill="url(#halo)"/>
+            <path d="M0-10Q.55-.8 7 0Q.55.65 0 10Q-.6.7-7 0Q-.6-.75 0-10" fill="#f1f7ff"/><circle r="1.85" fill="white"/>
+          </g>
+          <g id="spool">
+            <g stroke="#c2d7f5" stroke-width="1.1" fill="none" stroke-linejoin="round">
+              <path d="M-24-10 -11-24 7-26 22-15 26 3 18 19 1 26 -16 21 -26 7Z" opacity=".74"/>
+              <path d="M-24-10 0 0 7-26M26 3 0 0 1 26M-16 21 0 0" opacity=".39"/>
+              <path d="M-21 2Q-20-15-5-20 M21-3Q22 12 7 19" stroke-width=".8" stroke-dasharray="1.5 3.5" opacity=".47"/>
+            </g>
+            <use href="#pin" x="-24" y="-10"/><use href="#pin" x="7" y="-26"/><use href="#pin" x="26" y="3"/>
+            <use href="#pin" x="18" y="19" opacity=".68"/><use href="#pin" x="1" y="26"/><use href="#pin" x="-16" y="21"/>
+            <circle cx="-26" cy="7" r=".95" fill="#c2d5ec"/><circle cx="22" cy="-15" r="1.1" fill="#dce8f9"/>
+            <use href="#spark" transform="scale(.83)"/>
+          </g>
+        </defs>
+        <g fill="#cedeef">
+          <circle cx="31" cy="83" r=".85"/><circle cx="58" cy="64" r="1.1" opacity=".5"/>
+          <circle cx="85" cy="109" r=".9"/><circle cx="87" cy="18" r=".82" opacity=".6"/>
+          <circle cx="223" cy="14" r=".88"/><circle cx="256" cy="44" r=".72"/>
+          <circle cx="275" cy="130" r="1.05" opacity=".57"/><circle cx="228" cy="147" r=".8"/>
+          <circle cx="118" cy="146" r=".85"/><circle cx="72" cy="136" r=".69"/>
+        </g>
+        <use href="#spark" transform="translate(80 51) scale(.5)"/><use href="#pin" x="244" y="115" opacity=".61"/>
+        <g transform="rotate(-6 170 118)">
+          <path d="M246 81 400 24V157L246 105Z" fill="url(#light)"/>
+          <path d="M246 82 398 26M246 93 370 73M246 101 385 143" stroke="url(#light)" stroke-width=".85" fill="none"/>
+          <path d="M246 87 380 52 380 93 246 100Z" fill="url(#light)" opacity=".56"/>
+          <g fill="#f1f6ff">
+            <circle cx="268" cy="91" r="1"/><circle cx="303" cy="78" r=".84"/><circle cx="316" cy="108" r=".72"/>
+            <circle cx="357" cy="92" r="1" opacity=".65"/><circle cx="291" cy="99" r=".73"/>
+            <circle cx="339" cy="70" r=".89" opacity=".78"/><circle cx="273" cy="101" r=".65"/>
+          </g>
+          <use href="#spark" transform="translate(322 86) scale(.53)"/><use href="#pin" x="285" y="82" opacity=".75"/>
+          <use href="#spool" x="137" y="43"/><use href="#spark" transform="translate(126 19) scale(.83)"/>
+          <use href="#spool" transform="translate(193 46) rotate(25) scale(.89)"/><use href="#pin" x="193" y="22"/>
+          <g fill="none" stroke="#ceddf3" stroke-linecap="round" stroke-linejoin="round">
+            <path opacity=".62" d="M137 43 153 73 193 46 202 73 M138 69 129 73 M184 67 184 73"/>
+            <path opacity=".74" stroke-width="1.2" d="M112 83 123 73H202L212 82V107L201 117H123L112 106Z M212 86H226L246 79V107L226 100H212M226 86V100"/>
+            <path opacity=".37" d="M123 73 146 99 175 86 201 117M123 117 146 99 167 117M175 86 202 73M175 86 212 107M112 83 105 90V100L112 106"/>
+            <path opacity=".62" d="M127 87H135M127 92H135M127 97H135M188 96H201"/>
+            <path opacity=".7" d="M152 117 158 126H181L188 117"/>
+          </g>
+          <use href="#spark" transform="translate(123 73) scale(.64)"/><use href="#pin" x="153" y="73"/><use href="#pin" x="202" y="73"/>
+          <use href="#pin" x="112" y="83"/><use href="#pin" x="112" y="106"/><use href="#pin" x="123" y="117"/>
+          <use href="#spark" transform="translate(146 99) scale(.58)"/><use href="#pin" x="175" y="86"/>
+          <use href="#pin" x="167" y="117"/><use href="#pin" x="201" y="117"/><use href="#pin" x="212" y="107"/>
+          <use href="#pin" x="212" y="82"/><use href="#pin" x="226" y="86"/><use href="#pin" x="226" y="100"/>
+          <use href="#pin" x="246" y="79"/><use href="#pin" x="246" y="107"/>
+          <circle cx="246" cy="93" r="27" fill="url(#halo)"/><use href="#spark" transform="translate(246 93) scale(1.42)"/>
+        </g>
+        <path d="M160 127 135 157M170 126V163M181 125 207 155" stroke="#c1d6f5" opacity=".65" stroke-width="1.15"/>
+        <use href="#pin" x="160" y="127"/><use href="#pin" x="181" y="125"/><use href="#pin" x="135" y="157"/>
+        <use href="#pin" x="207" y="155"/><use href="#pin" x="170" y="163"/>
+      </svg>
+      <h1 data-status aria-live="polite" aria-atomic="true">正在连接放映室…</h1>
+
+      <div class="actions">
+        <button type="button" class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6"/></svg>重新连接</button>
+        <a href="/tv/">去 STAR TV<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+    <iframe hidden data-service="watch" title="亲友放映室" allow="display-capture; microphone; camera; autoplay; fullscreen; clipboard-write; picture-in-picture" allowfullscreen></iframe>
+  </main>
+</div>
+<script type="module" src="/ui/inner-night.js"></script>
+<script type="module" src="/ui/rooms.js"></script>
+</body>
+</html>

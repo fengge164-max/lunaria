@@ -8,7 +8,6 @@
   window.addEventListener('hashchange', legacyHash);
 
   const list = document.getElementById('tools-list');
-  const lede = document.getElementById('tools-lede');
   const state = document.getElementById('tools-state');
   const retry = document.getElementById('tools-retry');
 
@@ -81,18 +80,17 @@
     if (!target) return null;
 
     const row = element('li', 'catalog-entry');
-    const head = element('div', 'catalog-entry-head');
+    const head = element('a', 'catalog-entry-head');
     const icon = toolIcon(tool.icon);
     const copy = element('div', 'catalog-copy');
     copy.append(element('h2', '', tool.name));
     if (typeof tool.description === 'string' && tool.description) copy.append(element('p', '', tool.description));
 
-    const action = element('a', 'secondary', target.local ? '打开工具' : '在新窗口打开');
-    action.href = target.href;
-    action.setAttribute('aria-label', `${action.textContent}：${tool.name}`);
+    const action = element('span', 'catalog-action', target.local ? '打开' : '新窗口打开');
+    head.href = target.href;
     if (!target.local) {
-      action.target = '_blank';
-      action.rel = 'noopener noreferrer';
+      head.target = '_blank';
+      head.rel = 'noopener noreferrer';
     }
     head.append(icon, copy, action);
     row.append(head);
@@ -128,9 +126,8 @@
       const rows = tools.map(toolRow).filter(Boolean);
       list.replaceChildren(...rows);
       list.hidden = rows.length === 0;
-      if (lede) lede.hidden = rows.length === 0;
       state.hidden = rows.length > 0;
-      state.textContent = rows.length ? '' : '暂无上传工具敬请期待';
+      state.textContent = rows.length ? '' : '暂时没有上架的工具。';
     } catch {
       state.textContent = '工具目录暂时无法加载，请重试。';
       retry.hidden = false;

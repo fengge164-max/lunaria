@@ -1,0 +1,65 @@
+.cinema { width: 100%; min-width: 0; }
+.constellation {
+  width: min(400px, 92vw, 47 * var(--vh));
+  height: auto;
+  margin: 0 auto clamp(23px, 3.7 * var(--vh), 42px);
+  overflow: visible;
+}
+.cinema h1 {
+  font-size: clamp(26px, min(7.7vw, 5.05 * var(--vh)), 48px);
+  letter-spacing: .035em;
+  text-indent: .035em;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: clamp(30px, 4.5 * var(--vh), 46px);
+}
+.actions .primary { width: 158px; gap: 10px; font-size: 16px; letter-spacing: .04em; }
+.actions .primary[aria-disabled="true"] { cursor: progress; opacity: .65; filter: none; }
+.actions .icon { width: 18px; height: 18px; stroke-width: 1.7; }
+.actions a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd3df;
+  font-size: 15px;
+  letter-spacing: .03em;
+  min-height: 44px;
+}
+.actions a svg { stroke-width: 1.35; }
+[data-theme="light"] .constellation { filter: invert(1) hue-rotate(135deg); }
+[data-theme="light"] .actions a { color: var(--quiet); }
+.actions a:is(:hover, :focus-visible) { color: var(--title); }
+.watch iframe { background: var(--paper); outline-offset: -2px; }
+
+@media (max-width: 559px) {
+  .constellation { width: min(88vw, 355px); margin-bottom: 26px; }
+  .actions { gap: 24px; margin-top: 33px; }
+  .actions .primary { width: 143px; height: 46px; }
+  .actions a { font-size: 14px; }
+}
+@media (max-height: 730px) {
+  .constellation { width: min(78vw, 315px); margin-bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 在轮盘定义内旋转，保留两处 use 各自的定位和缩放。 */
+  .constellation #spool { animation: wind-film 48s linear infinite; }
+  .constellation use[href="#spark"] { animation: twinkle 4s ease-in-out infinite; }
+  .constellation use[href="#spark"]:nth-of-type(odd) { animation-delay: -1.6s; }
+  .projecting { --projection: 480ms; animation: dim-cinema var(--projection) ease-in both; }
+  .projecting #light stop:not(:last-child) { animation: illuminate var(--projection) ease-out both; }
+  .projecting .constellation path[fill="url(#light)"] {
+    transform-origin: 246px 93px;
+    animation: project-film var(--projection) ease-out both;
+  }
+}
+@keyframes wind-film { to { transform: rotate(1turn); } }
+@keyframes twinkle { 50% { opacity: .62; } }
+@keyframes illuminate { 55%, 100% { stop-opacity: .82; } }
+@keyframes project-film { to { transform: scale(1.1, 1.4); } }
+@keyframes dim-cinema { 0%, 58% { opacity: 1; } to { opacity: 0; } }

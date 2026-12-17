@@ -1,9 +1,11 @@
 import http.client
 import re
+from pathlib import Path
 from urllib.parse import unquote, urlencode, urlsplit
 
 PROOF = 'X-Lunaria-TV-Gate'
 HEALTH = '/tv/api/lunaria-health'
+_OFFLINE_PAGE = Path(__file__).resolve().parents[1] / 'apps/LibreTV/portal/offline.html'
 _HOP = {'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te', 'trailer', 'transfer-encoding', 'upgrade', 'proxy-connection'}
 _REQUEST = {'accept', 'accept-language', 'content-type', 'range', 'if-range', 'rsc', 'next-router-state-tree', 'next-router-prefetch', 'next-router-segment-prefetch', 'next-url', 'purpose', 'sec-purpose'}
 _RESPONSE = {'content-type', 'content-encoding', 'content-range', 'accept-ranges', 'content-disposition', 'vary', 'location', 'etag', 'last-modified', 'x-live-upstream-status'}
@@ -35,6 +37,40 @@ def login_url(raw):
 
 def is_page(path):
     return path in _ROUTES or path.rstrip('/') in _ROUTES
+
+
+def _html_navigation(handler, path):
+    if handler.command != 'GET' or not is_page(path):
+        return False
+    headers = handler.headers
+    if headers.get('Sec-Fetch-Mode') != 'navigate' or headers.get('Sec-Fetch-Dest') != 'document':
+        return False
+    if any(name in headers for name in ('RSC', 'Next-Router-State-Tree', 'Next-Router-Prefetch',
+                                        'Next-Router-Segment-Prefetch', 'Next-Url', 'Range')):
+        return False
+    if any('prefetch' in headers.get(name, '').lower() for name in ('Purpose', 'Sec-Purpose')):
+        return False
+    if any(unquote(field.partition('=')[0]) == '_rsc' for field in urlsplit(handler.path).query.split('&')):
+        return False
+    accept = headers.get('Accept', '').lower()
+    if 'text/x-component' in accept:
+        return False
+    for item in accept.split(','):
+        kind, *params = (part.strip() for part in item.split(';'))
+        if kind == 'text/html' and not any(re.fullmatch(r'q\s*=\s*0(?:\.0*)?', p) for p in params):
+            return True
+    return False
+
+
+def _gateway_error(handler, path, status, message):
+    if _html_navigation(handler, path):
+        try:
+            page = _OFFLINE_PAGE.read_bytes()
+        except OSError:
+            pass  # A missing static page must not mask the original gateway error.
+        else:
+            return handler.html(page, status, restricted=True)
+    return handler.json_reply({'error': message}, status)
 
 
 def _media(path):
@@ -71,7 +107,7 @@ def _response_headers(handler, response, path):
 def forward(handler, path, port, key_file, body=None):
     proof = gate_value(key_file)
     if not proof:
-        return handler.json_reply({'error': 'TV 服务还未配置，请检查本地启动设置。'}, 503)
+        return _gateway_error(handler, path, 503, 'TV 服务还未配置，请检查本地启动设置。')
     headers = {name: value for name, value in handler.headers.items() if name.lower() in _REQUEST}
     headers.update({PROOF: proof, 'Accept-Encoding': 'identity', 'Connection': 'close'})
     upstream = http.client.HTTPConnection('127.0.0.1', port, timeout=15)
@@ -102,10 +138,10 @@ def forward(handler, path, port, key_file, body=None):
                 handler.wfile.write(chunk)
     except (BrokenPipeError, ConnectionResetError):
         if not started:
-            handler.json_reply({'error': 'TV 服务连接中断，请刷新重试。'}, 502)
+            _gateway_error(handler, path, 502, 'TV 服务连接中断，请刷新重试。')
     except (OSError, http.client.HTTPException, ValueError):
         if not started:
-            handler.json_reply({'error': 'TV 服务暂不可用。请启动新版片库后重试。'}, 503)
+            _gateway_error(handler, path, 503, 'TV 服务暂不可用。请启动新版片库后重试。')
     finally:
         upstream.close()
         if started:

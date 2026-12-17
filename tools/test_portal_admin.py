@@ -23,6 +23,8 @@ SESSION = '/api/site/session'
 COMMENTS = '/api/site/comments'
 TOOLS = '/api/site/tools'
 TV_HEALTH = '/tv/api/lunaria-health'
+TV_NAV = {'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8',
+          'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Dest': 'document'}
 TV_BODY = b'{"fixture":"local TV"}'
 TOOL_FIELDS = {
     'name': 'Local test tool', 'description': 'Catalog fixture', 'icon': 'tool',
@@ -120,10 +122,10 @@ class PortalAdminTest(unittest.TestCase):
                 pass
 
             def do_GET(self):
-                if self.path != TV_HEALTH or self.headers.get('X-Lunaria-TV-Gate') != fixture_key:
+                if self.path not in (TV_HEALTH, '/tv/') or self.headers.get('X-Lunaria-TV-Gate') != fixture_key:
                     self.send_error(404)
                     return
-                self.send_response(200)
+                self.send_response(200 if self.path == TV_HEALTH else 503)
                 self.send_header('Content-Type', 'application/json')
                 self.send_header('Content-Length', str(len(TV_BODY)))
                 self.end_headers()
@@ -212,6 +214,55 @@ class PortalAdminTest(unittest.TestCase):
         self.expect(client, 403, 'GET', '/admin/users/')
         self.expect(client, 403, 'POST', '/api/admin/tools/create', form=TOOL_FIELDS)
         self.assertIsNone(self.session(client))
+
+    def test_tv_offline_document_keeps_login_and_retry_target(self):
+        path = '/tv/watch?id=original%2Fid&episode=2'
+        self.handler.tv_key = self.handler.tv_key.with_name('missing.key')
+        guest = self.guest()
+        redirect = self.expect(guest, 303, 'GET', path, headers=TV_NAV)
+        self.assertEqual(redirect.headers['Location'], '/account/?' + urlencode({'next': path}))
+        self.expect(guest, 401, 'GET', path, headers={**TV_NAV, 'RSC': '1'})
+        member, _ = self.signup('tvviewer', 'TV viewer')
+        page = self.expect(member, 503, 'GET', path, headers=TV_NAV)
+        self.assertEqual(page.headers.get_content_type(), 'text/html')
+        self.assertIn('no-store', page.headers['Cache-Control'])
+        self.assertIn(b'/ui/inner-night.js', page.body)
+        self.assertIn(b'/ui/inner-night.css', page.body)
+        self.assertIn(b'STAR TV', page.body)
+        self.assertNotIn(b'original%2Fid', page.body)
+        # An empty relative URL retries the current document including its query.
+        self.assertIn({'href': ''}, AdminHTML(page.body).anchors)
+
+    def test_tv_offline_non_documents_keep_json(self):
+        member, _ = self.login()
+        self.handler.tv_key = self.handler.tv_key.with_name('missing.key')
+        cases = [('/tv/', {}), ('/tv/', {'Accept': 'text/html'}), (TV_HEALTH, TV_NAV),
+                 ('/tv/_next/static/app.js', TV_NAV), ('/tv/live?_rsc=abc', TV_NAV)]
+        for key, value in [('Accept', '*/*'), ('Accept', 'application/json'),
+                           ('Accept', 'text/html;q=0.00, */*'), ('Accept', 'text/x-component, text/html'),
+                           ('Sec-Fetch-Mode', 'cors'), ('Sec-Fetch-Dest', 'iframe'), ('RSC', '1'),
+                           ('Next-Router-Prefetch', '1'), ('Sec-Purpose', 'prefetch'), ('Range', 'bytes=0-')]:
+            cases.append(('/tv/', {**TV_NAV, key: value}))
+        for path, headers in cases:
+            with self.subTest(path=path, headers=headers):
+                reply = self.expect(member, 503, 'GET', path, headers=headers)
+                self.assertEqual(reply.json(), {'error': 'TV 服务还未配置，请检查本地启动设置。'})
+        for method in ('HEAD', 'POST'):
+            reply = self.expect(member, 503, method, '/tv/', headers=TV_NAV, data={})
+            self.assertEqual(reply.headers.get_content_type(), 'application/json')
+
+    def test_tv_connection_errors_and_upstream_passthrough(self):
+        member, _ = self.login()
+        for error, status in [(ConnectionResetError, 502), (ConnectionRefusedError, 503)]:
+            with self.subTest(error=error), patch('tv_gateway.http.client.HTTPConnection') as upstream:
+                upstream.return_value.request.side_effect = error
+                page = self.expect(member, status, 'GET', '/tv/', headers=TV_NAV)
+                self.assertEqual(page.headers.get_content_type(), 'text/html')
+                api = self.expect(member, status, 'GET', TV_HEALTH, headers=TV_NAV)
+                self.assertEqual(api.headers.get_content_type(), 'application/json')
+        self.assert_tv_access(member)
+        upstream_error = self.expect(member, 503, 'GET', '/tv/', headers=TV_NAV)
+        self.assertEqual(upstream_error.body, TV_BODY)
 
     def test_shared_tv_policy_access_and_atomic_publish(self):
         policy = '/tv/api/site-policy'

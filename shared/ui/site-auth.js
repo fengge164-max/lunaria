@@ -102,7 +102,7 @@ function field(idPrefix, { name, label, type = 'text', autocomplete }) {
   return { wrap, input };
 }
 
-function makeAuthForm(container, onSuccess) {
+function makeDialogForm(container, onSuccess) {
   const slot = container.querySelector('[data-auth-form]');
   const title = container.querySelector('[data-auth-title]');
   const prefix = title.id;
@@ -119,9 +119,11 @@ function makeAuthForm(container, onSuccess) {
     const button = el('button', key === 'login' ? '登录' : '注册', 'site-button');
     button.type = 'button';
     button.dataset.mode = key;
-    button.addEventListener('click', () => {
-      if (mode === key) form.requestSubmit();
-      else setMode(key);
+    button.addEventListener('click', event => {
+      if (auth.mode === key) return;
+      // 切换后此按钮会变成 submit，阻止本次点击触发表单校验和提交。
+      event.preventDefault();
+      auth.setMode(key);
     });
     modes.append(button);
     return button;
@@ -130,25 +132,34 @@ function makeAuthForm(container, onSuccess) {
   feedback.setAttribute('role', 'alert');
   form.append(username.wrap, nickname.wrap, password.wrap, modes, feedback);
   slot.replaceChildren(form);
-  let mode;
-  let busy = false;
-
-  function setMode(next) {
-    mode = next;
-    const registering = next === 'register';
-    nickname.wrap.hidden = !registering;
-    nickname.input.disabled = !registering;
-    password.input.value = '';
-    password.input.autocomplete = registering ? 'new-password' : 'current-password';
-    password.input.minLength = registering ? 6 : 0;
-    password.input.maxLength = 128;
-    title.textContent = registering ? '注册' : '登录';
+  const auth = bindAuthForm(form, choices, onSuccess, next => {
+    title.textContent = next === 'register' ? '注册' : '登录';
     for (const button of choices) {
       const active = button.dataset.mode === next;
       button.type = active ? 'submit' : 'button';
       button.classList.toggle('site-primary', active);
       button.setAttribute('aria-pressed', String(active));
     }
+  });
+  return auth;
+}
+
+function bindAuthForm(form, choices, onSuccess, renderMode) {
+  const { username, nickname, password } = form.elements;
+  const feedback = form.querySelector('[role="alert"]');
+  let mode;
+  let busy = false;
+
+  function setMode(next) {
+    mode = next;
+    const registering = next === 'register';
+    nickname.parentElement.hidden = !registering;
+    nickname.disabled = !registering;
+    password.value = '';
+    password.autocomplete = registering ? 'new-password' : 'current-password';
+    password.minLength = registering ? 6 : 0;
+    password.maxLength = 128;
+    renderMode(next);
     feedback.textContent = '';
   }
   form.addEventListener('submit', async event => {
@@ -172,13 +183,13 @@ function makeAuthForm(container, onSuccess) {
     }
   });
   setMode('login');
-  return { form, feedback, setMode, username: username.input };
+  return { form, feedback, setMode, username, get mode() { return mode; } };
 }
 
 export function mountAuthDialog(dialog) {
   let context;
   let succeeded = false;
-  const auth = makeAuthForm(dialog, () => {
+  const auth = makeDialogForm(dialog, () => {
     succeeded = true;
     if (dialog.open) dialog.close();
   });
@@ -214,32 +225,64 @@ function mountAccountPage(page) {
   const logout = page.querySelector('[data-account-logout]');
   const feedback = page.querySelector('[data-account-error]');
   const title = page.querySelector('[data-auth-title]');
-  const returnLink = page.querySelector('[data-account-return]');
-  const goToTv = () => location.replace(target);
-  const auth = makeAuthForm(page, () => {
-    if (target) goToTv();
+  const form = page.querySelector('[data-auth-form]');
+  const intro = form.querySelector('[data-account-intro]');
+  const submit = form.querySelector('[type="submit"]');
+  const prompt = form.querySelector('.join span');
+  const switchMode = form.querySelector('.join button');
+  const eye = form.querySelector('.eye');
+  const password = form.elements.password;
+
+  function setTitle(text) {
+    title.textContent = text;
+    document.title = `${text} · 星月小筑`;
+  }
+  function showPassword(visible) {
+    password.type = visible ? 'text' : 'password';
+    eye.setAttribute('aria-label', visible ? '隐藏密码' : '显示密码');
+  }
+  eye.addEventListener('click', () => showPassword(password.type === 'password'));
+  const auth = bindAuthForm(form, [submit, switchMode], () => {
+    if (target) location.replace(target);
     else logout.focus();
+  }, mode => {
+    const registering = mode === 'register';
+    const action = registering ? '注册' : '登录';
+    setTitle(registering ? '注册账号' : '登录小站');
+    if (target) intro.replaceChildren(`${action}后，自动返回 `, el('span', 'STAR TV', 'latin'));
+    else intro.textContent = `${action}后，即可在小站留言和回复。`;
+    submit.textContent = action;
+    prompt.textContent = registering ? '已有账号？' : '还没有账号？';
+    switchMode.textContent = registering ? '登录' : '注册';
+    showPassword(false);
   });
   if (params.get('mode') === 'register') auth.setMode('register');
-  if (target) {
-    page.querySelector('[data-account-intro]').textContent = '使用小站账号登录后，即可返回 STAR TV。';
-    if (returnLink) {
-      returnLink.href = '/tv/';
-      returnLink.textContent = '返回 STAR TV';
-    }
+  form.hidden = false;
+
+  function setPageMode(mode) {
+    auth.setMode(mode);
+    const url = new URL(location.href);
+    if (mode === 'register') url.searchParams.set('mode', mode);
+    else url.searchParams.delete('mode');
+    history.replaceState(history.state, '', url);
   }
+  switchMode.addEventListener('click', () => {
+    setPageMode(auth.mode === 'login' ? 'register' : 'login');
+    auth.username.focus();
+  });
   let wasSignedIn = false;
   watchSession(user => {
-    auth.form.hidden = Boolean(user);
+    form.hidden = Boolean(user);
     sessionBox.hidden = !user;
+    feedback.textContent = '';
     if (user) {
-      title.textContent = '已登录';
+      setTitle('已登录');
       userText.textContent = user.nickname || user.username;
-    } else if (wasSignedIn) auth.setMode('login');
+    } else if (wasSignedIn) setPageMode('login');
     wasSignedIn = Boolean(user);
   });
   readSession().then(({ user }) => {
-    if (user && target) goToTv();
+    if (user && target) location.replace(target);
   }).catch(error => { auth.feedback.textContent = error.message; });
   logout.addEventListener('click', async () => {
     logout.disabled = true;

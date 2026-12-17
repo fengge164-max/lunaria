@@ -2,7 +2,7 @@
 // Rainbow, size/force/trail/momentum/shading 1, swirl 3, clickSplash on, glow off.
 import { vertex, fragments } from './splash-shaders.js';
 
-function mount(canvas) {
+export function mount(canvas, { signal, entryBurst = false } = {}) {
   const gl = canvas.getContext('webgl2', {alpha:true, premultipliedAlpha:true, antialias:false, depth:false, stencil:false});
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) return;
   const programs = {}, shaders = [];
@@ -81,8 +81,15 @@ function mount(canvas) {
   }
   const points=new Map(), bursts=[], listeners=new AbortController();let raf=0,last=0,activity=0;
   let intro=matchMedia('(prefers-reduced-motion: reduce)').matches?-1:performance.now()+150;
+  // 内页开场先落一滴墨。时钟从可见首帧开始，避免着色器编译或切后台吃掉笔画。
+  let firstDrop = entryBurst && intro >= 0;
   function move(id,x,y){const p=points.get(id);if(p){p.x=x;p.y=y;}else points.set(id,{x,y,px:x,py:y,h:Math.random()});}
   function frame(now){raf=0;if(gl.isContextLost()||document.hidden)return;resize();const dt=Math.min(1/60,Math.max(0,(now-last)/1000));last=now;
+    if (firstDrop) {
+      firstDrop = false;
+      intro = now;
+      bursts.push([.2, .5]);
+    }
     if(intro>=0 && now>=intro){const t=Math.min(1,(now-intro)/1100),e=t*t*(3-2*t);move('intro',.2+.6*e,.5+.12*Math.sin(e*2*Math.PI));activity=now;if(t===1)intro=-1;}
     for(const p of points.values())line(p,now,dt);for(const point of bursts.splice(0))burst(point,now);
     simulate(dt);if(intro>=0||now-activity<2600)raf=requestAnimationFrame(frame);else gl.clear(gl.COLOR_BUFFER_BIT);
@@ -93,10 +100,21 @@ function mount(canvas) {
   on('pointermove',e=>{move(e.pointerId,...coords(e));wake();});on('pointerdown',e=>{const pos=coords(e);move(e.pointerId,...pos);bursts.push(pos);wake();});
   on('pointerup',e=>{if(e.pointerType!=='mouse')points.delete(e.pointerId);});on('pointercancel',e=>points.delete(e.pointerId));on('blur',()=>points.clear());
   document.documentElement.addEventListener('pointerleave',()=>points.clear(),{signal:listeners.signal});
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);listeners.abort();},{once:true});
-  canvas.addEventListener('webglcontextrestored',()=>mount(canvas),{once:true});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);listeners.abort();},{once:true,signal});
+  canvas.addEventListener('webglcontextrestored',()=>mount(canvas,{signal,entryBurst}),{once:true,signal});
+  // 内页在切换主题、减弱动态或进入放映室时释放绘制资源。首页不传 signal。
+  signal?.addEventListener('abort', () => {
+    cancelAnimationFrame(raf);
+    listeners.abort();
+    if (gl.isContextLost()) return;
+    freeTargets();
+    for (const {p} of Object.values(programs)) gl.deleteProgram(p);
+    gl.deleteBuffer(buffer);
+    gl.deleteVertexArray(vao);
+    canvas.width = canvas.height = 1;
+  }, {once:true, signal:listeners.signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;points.clear();}else wake();},{signal:listeners.signal});
   wake();
 }
 const canvas = document.querySelector('#splash');
-if (canvas) mount(canvas);
+if (canvas && !canvas.closest('.inner-night')) mount(canvas);
