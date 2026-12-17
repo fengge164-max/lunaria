@@ -528,3 +528,48 @@ body.lunaria-splash #splash.lunaria-canvas { z-index: -1; }
 }
 .dark body.lunaria-splash { background: transparent; }
 html.dark:has(body.lunaria-splash) { background: var(--lunaria-night); }
+
+/* Keep the sea behind the existing splash (-1) and fixed during result scrolling. */
+.tv-night {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -2;
+}
+.dark body:has(.station-film-search) .tv-night { display: block; }
+.tv-night:not(.scene-ready) .night-scene { visibility: hidden; }
+.tv-night .night-scene { position: absolute; inset: 0; }
+.tv-night canvas { position: absolute; left: 0; width: 100%; }
+.tv-night #night-sky { top: 0; height: 76%; }
+.tv-night #night-lake { top: 76%; height: 24%; }
+
+/* The sky and its reflection move together. Fade the top into the night behind the toolbar. */
+body:has(.station-film-search.station-search-compact) .tv-night {
+  background: #080b15;
+}
+body:has(.station-film-search.station-search-compact) .tv-night .night-scene {
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000 32px);
+  /* The shared scene places the moon at 24.6% of its height on desktop. */
+  top: clamp(0px, calc(254px - 24.6%), 16%);
+  /* Aim for the middle of the gutter beside the 80rem grid, keeping the lit rim inside. */
+  width: clamp(100%, calc(102% + 435px), 130%);
+}
+@media (max-width: 540px) {
+  body:has(.station-film-search.station-search-compact) .tv-night .night-scene {
+    /* At 390px the 52px moon fits between the panel and results (214 to 270px). */
+    top: clamp(0px, calc(242px - 22.5%), 16%);
+    width: 100%;
+  }
+}
+@media (min-width: 1920px) and (min-aspect-ratio: 21/9) {
+  body:has(.station-film-search.station-search-compact) .tv-night .night-scene {
+    top: 0;
+    width: 100%;
+    mask-image: none;
+    transform-origin: left center;
+    transform: scale(1.07);
+  }
+}

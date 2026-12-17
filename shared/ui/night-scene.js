@@ -346,7 +346,23 @@ function measure(sky, lake, header, poem) {
   const my = max(height * (phone ? .225 : .246), top + gap + r);
   const mx = min(w - gap - r, max(w * (phone ? .834 : .735), right + gap + r));
   const dpr = min(window.devicePixelRatio || 1, 2, sqrt(3200000 / (w * h)), 8192 / max(w, h));
-  return { w, h, water, mx, my, r, dpr };
+  const layout = { w, h, water, mx, my, r, dpr };
+  if (document.body.classList.contains('watch') && w < 2 * height) {
+    // 跨域 iframe 无法读取电视边界，按 Piik 嵌入样式估算右侧留白。
+    const roomHeight = height - top;
+    const tvWidth = w >= 641 && roomHeight >= 501 ? min(1200, roomHeight * .6 * 16 / 9 + 30) : 960;
+    const side = (w - tvWidth) / 2;
+    if (side >= 2 * (r + gap) + 16) {
+      layout.mx = w - side / 2 - 8; // 给 iframe 滚动条留出余量。
+      layout.my = max(my, top + 64 + gap + r);
+    } else {
+      // Piik 顶栏 64px，电视上边距 8px。月亮与倒影共用 mx。
+      layout.mx = w / 2;
+      layout.my = top + 36;
+      layout.r = min(r, 24);
+    }
+  }
+  return layout;
 }
 
 function paint(context, image) {

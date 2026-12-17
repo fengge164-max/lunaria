@@ -2225,7 +2225,9 @@ svg[data-comic-motion="still"] .lr-person-eyes > ellipse {
 .lr-access-text h1 { font-family:'Songti SC',SimSun,serif; }
 @media(max-width:520px){.lr-top:has(.lunaria-back){flex-wrap:wrap}.lunaria-back{font-size:15px}.lr-top-right{max-width:100%}}
 
-/* The rounded TV remains the room's frame. The wall extends to the edge of the site. */
+/* The portal paints the sky and water behind the iframe. Keep the TV and theater opaque. */
+html[data-in-portal][data-theme="dark"], html[data-in-portal][data-theme="dark"] body { background: transparent; }
+
 [data-in-portal] .lr-room:not(.is-theater) {
   width: 100%;
   padding-inline: clamp(8px, 1.6vw, 56px);

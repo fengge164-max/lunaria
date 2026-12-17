@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Script from 'next/script';
 import { useQuery } from '@tanstack/react-query';
 import { Header } from '@/components/header';
 import { DetailModal } from '@/components/detail-modal';
@@ -160,6 +161,7 @@ function HomeContent() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Script type="module" src="/ui/night-scene.js" />
       <Header />
 
       <main className={cn('station-main flex-1', !urlQuery && 'station-home')}>

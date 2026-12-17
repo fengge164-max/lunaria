@@ -46,6 +46,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href={tvPath('/lunaria/night-room.css')} />
       </head>
       <body className="lunaria-splash">
+        {/* The shared module binds once. Keep its canvases across TV navigations. */}
+        <div className="first-view tv-night" aria-hidden="true">
+          <div className="night-scene">
+            <canvas id="night-sky" />
+            <canvas id="night-lake" />
+          </div>
+        </div>
         <canvas id="splash" className="lunaria-canvas" aria-hidden="true" />
         {/* The shared module starts its one-shot intro on import. */}
         <script type="module">{`

@@ -91,7 +91,7 @@ svg { display: block; }
   mask-image: linear-gradient(transparent, #0007 35%, #000 50%, #0007 65%, transparent);
 }
 /* display:none 使 night-scene.js 的 ResizeObserver 读到零尺寸并停止请求帧。 */
-[data-theme="light"] .night-scene, .room-open .night-scene { display: none; }
+[data-theme="light"] .night-scene, .room-open:not(.watch) .night-scene { display: none; }
 
 /* 与首页相同：夜景、泼墨、正文、导航分层。 */
 .inner-night #splash {
@@ -272,6 +272,26 @@ h1 {
   #night-lake { mask-image: linear-gradient(#000 21%, #000d 52%, #0004 100%); }
 }
 @media (max-height: 730px) { main { padding-block: 35px; } }
+
+/* 放映室沿用首页的海天比例，导航与嵌入页共用同一幅夜景。 */
+[data-theme="dark"] .watch .first-view { background: #0c101b; }
+.watch #night-sky { height: 76%; mask-image: none; }
+.watch #night-lake { top: 76%; bottom: auto; height: 24%; }
+.watch .night-scene::after { content: none; }
+@media (width < 560px) {
+  .watch #night-lake { mask-image: linear-gradient(#000 20%, rgb(0 0 0 / 88%) 40%, rgb(0 0 0 / 22%) 72%, rgb(0 0 0 / 8%)); }
+}
+@media (560px <= width <= 1024px) {
+  .watch #night-lake { mask-image: linear-gradient(#000 20%, rgb(0 0 0 / 92%) 40%, rgb(0 0 0 / 28%) 72%, rgb(0 0 0 / 10%)); }
+}
+.watch iframe { background: transparent; outline-offset: -2px; }
+.watch .watch-error h1 {
+  font-size: clamp(26px, min(7.7vw, 5.05 * var(--vh)), 48px);
+  letter-spacing: .035em;
+  text-indent: .035em;
+}
+.watch .watch-error .primary { width: 158px; margin-top: 30px; letter-spacing: .04em; }
+.watch .watch-error .primary[aria-disabled="true"] { cursor: progress; opacity: .65; }
 
 .room-open .first-view { height: calc(100 * var(--vh)); min-height: 0; padding: 0; }
 .room-open main { display: block; flex: 1 1 0; min-height: 0; padding: 0; }
