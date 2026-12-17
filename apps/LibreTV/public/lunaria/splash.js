@@ -8,19 +8,34 @@ export function mount(canvas, { signal, entryBurst = false } = {}) {
   const programs = {}, shaders = [];
   function shader(type, text) {
     const s = gl.createShader(type); shaders.push(s); gl.shaderSource(s,text); gl.compileShader(s);
-    if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
     return s;
   }
   const vs = shader(gl.VERTEX_SHADER,vertex);
   for (const [name,source] of Object.entries(fragments)) {
     const p = gl.createProgram(); gl.attachShader(p,vs); gl.attachShader(p,shader(gl.FRAGMENT_SHADER,source));
     gl.bindAttribLocation(p,0,'aPosition'); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    const u = {};
-    for (let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++) { const key=gl.getActiveUniform(p,i).name; u[key]=gl.getUniformLocation(p,key); }
-    programs[name]={p,u};
+    programs[name]={p,u:{}};
   }
   shaders.forEach(s=>gl.deleteShader(s));
+  // Submit the whole batch before querying the driver. Keep input and layout
+  // responsive while the GPU process finishes linking the programs.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  let linked = false;
+  function ready() {
+    if (linked) return true;
+    const batch = Object.values(programs);
+    if (parallel && batch.some(({p}) => !gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR))) return false;
+    for (const {p,u} of batch) {
+      if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+      const count = gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+      for (let i=0; i<count; i++) {
+        const key = gl.getActiveUniform(p,i).name;
+        u[key] = gl.getUniformLocation(p,key);
+      }
+    }
+    linked = true;
+    return true;
+  }
   const vao=gl.createVertexArray(), buffer=gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   const textures=[];
@@ -29,14 +44,18 @@ export function mount(canvas, { signal, entryBurst = false } = {}) {
     for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,param,linear?gl.LINEAR:gl.NEAREST);
     for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null); gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
-    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw Error('Splash Cursor: floating-point framebuffer unavailable');
     const t={tex,fb,w,h}; textures.push(t); return t;
   }
   function pair(w,h,linear) {return {r:target(w,h,linear),w:target(w,h,linear),swap(){[this.r,this.w]=[this.w,this.r];}};}
   function freeTargets(){for(const t of textures){gl.deleteFramebuffer(t.fb);gl.deleteTexture(t.tex);}textures.length=0;}
   let velocity,ink,pressure,curl,div,aspect;
+  const pixelBudget = canvas.closest('.lunaria-home, .lunaria-splash, .inner-night.watch') ? 1200000 : Infinity;
   function resize(){
-    const d=Math.min(devicePixelRatio||1,2), w=Math.max(1,Math.round(canvas.clientWidth*d)),h=Math.max(1,Math.round(canvas.clientHeight*d));
+    // The soft ink layer and its two floating-point dye textures share a
+    // pixel budget. Leave the underlying sea, text and hit targets at full DPI.
+    const width=Math.max(1,canvas.clientWidth), height=Math.max(1,canvas.clientHeight);
+    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(pixelBudget/(width*height)));
+    const w=Math.max(1,Math.round(width*d)),h=Math.max(1,Math.round(height*d));
     if(velocity && canvas.width===w && canvas.height===h)return;
     freeTargets(); canvas.width=w;canvas.height=h;aspect=w/h;
     const size=n=>[Math.max(1,Math.round(n*Math.max(1,aspect))),Math.max(1,Math.round(n*Math.max(1,1/aspect)))];
@@ -80,16 +99,19 @@ export function mount(canvas, { signal, entryBurst = false } = {}) {
     pass('display',null,{uTexture:ink.r},{texelSize:[1/canvas.width,1/canvas.height]});
   }
   const points=new Map(), bursts=[], listeners=new AbortController();let raf=0,last=0,activity=0;
-  let intro=matchMedia('(prefers-reduced-motion: reduce)').matches?-1:performance.now()+150;
+  let intro=matchMedia('(prefers-reduced-motion: reduce)').matches?-1:0;
   // 内页开场先落一滴墨。时钟从可见首帧开始，避免着色器编译或切后台吃掉笔画。
   let firstDrop = entryBurst && intro >= 0;
   function move(id,x,y){const p=points.get(id);if(p){p.x=x;p.y=y;}else points.set(id,{x,y,px:x,py:y,h:Math.random()});}
-  function frame(now){raf=0;if(gl.isContextLost()||document.hidden)return;resize();const dt=Math.min(1/60,Math.max(0,(now-last)/1000));last=now;
+  function frame(now){raf=0;if(gl.isContextLost()||document.hidden)return;
+    if(!ready()){raf=requestAnimationFrame(frame);return;}
+    resize();const dt=Math.min(1/60,Math.max(0,(now-last)/1000));last=now;
     if (firstDrop) {
       firstDrop = false;
       intro = now;
       bursts.push([.2, .5]);
     }
+    if(intro===0)intro=now+150;
     if(intro>=0 && now>=intro){const t=Math.min(1,(now-intro)/1100),e=t*t*(3-2*t);move('intro',.2+.6*e,.5+.12*Math.sin(e*2*Math.PI));activity=now;if(t===1)intro=-1;}
     for(const p of points.values())line(p,now,dt);for(const point of bursts.splice(0))burst(point,now);
     simulate(dt);if(intro>=0||now-activity<2600)raf=requestAnimationFrame(frame);else gl.clear(gl.COLOR_BUFFER_BIT);
