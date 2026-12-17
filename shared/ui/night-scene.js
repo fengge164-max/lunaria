@@ -384,7 +384,7 @@ function mount(view) {
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const light = () => document.documentElement.dataset.theme === 'light';
-  let visible = true, fontsReady = false, failed = false;
+  let visible = true, fontsReady = !poem, failed = false;
   const active = () => visible && !document.hidden && !light() && !failed;
   let layout, painted, worker, buffer, pending;
   let timer, resizeTimer, watchdog, last = 0, seconds = 0;
@@ -504,9 +504,10 @@ function mount(view) {
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
 
-  // Trigger layout before reading fonts.ready so the used font faces are known.
-  // Let loading and drawing run concurrently, with a deadline for stalled fonts.
+  // Only the home poem needs its final font metrics before reveal. The header
+  // on inner pages is already tracked by ResizeObserver.
   sync();
+  if (fontsReady) return;
   const fontTimer = setTimeout(finishFonts, 1800);
   function finishFonts() {
     clearTimeout(fontTimer);

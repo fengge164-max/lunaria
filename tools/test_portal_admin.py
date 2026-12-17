@@ -1,7 +1,9 @@
 """Exercise the unified portal over loopback HTTP with a fresh SQLite database."""
 
+import gzip
 import json
 import secrets
+import time
 import unittest
 from collections import namedtuple
 from html.parser import HTMLParser
@@ -214,6 +216,65 @@ class PortalAdminTest(unittest.TestCase):
         self.expect(client, 403, 'GET', '/admin/users/')
         self.expect(client, 403, 'POST', '/api/admin/tools/create', form=TOOL_FIELDS)
         self.assertIsNone(self.session(client))
+
+    def test_watch_health_probe_and_tv_session_boundary(self):
+        class ReadyService(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                # A connected service still gets its full read budget, even if
+                # the response takes longer than the loopback connect timeout.
+                time.sleep(0.35)
+                self.send_response(200)
+                self.end_headers()
+
+        service = self.start_server(ReadyService)
+        port = service.server_port
+        self.handler.watch_port = port
+        self.handler.watch_origin = f'http://127.0.0.1:{port}'
+        guest = self.guest()
+        watch = self.expect(guest, 200, 'GET', '/api/services/watch')
+        self.assertEqual(watch.json(), {'online': True, 'origin': self.handler.watch_origin})
+        self.assertIn('no-store', watch.headers['Cache-Control'])
+        with patch('portal.HTTPConnection') as probe:
+            probe.return_value.connect.side_effect = TimeoutError
+            self.assertFalse(self.expect(guest, 200, 'GET', '/api/services/watch').json()['online'])
+        login = self.expect(guest, 303, 'GET', '/tv?s=test')
+        self.assertEqual(login.headers['Location'], '/account/?next=%2Ftv%3Fs%3Dtest')
+        self.expect(guest, 401, 'GET', '/tv/_next/static/app.js', headers={'Accept-Encoding': 'gzip'})
+
+    def test_tv_compression_is_limited_to_full_static_chunks(self):
+        class ChunkService(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                encoded = self.headers['Accept-Encoding'] == 'gzip'
+                self.send_response(200)
+                self.send_header('Vary', 'Accept-Encoding')
+                self.send_header('Cache-Control', 'public, immutable')
+                if encoded:
+                    self.send_header('Content-Encoding', 'gzip')
+                self.end_headers()
+                self.wfile.write(gzip.compress(TV_BODY) if encoded else TV_BODY)
+
+        self.handler.tv_port = self.start_server(ChunkService).server_port
+        client, _ = self.signup('viewer', 'Viewer')
+        chunk = '/tv/_next/static/a.js'
+        for path, headers, encoded in (
+            (chunk, {'Accept-Encoding': 'gzip'}, True),
+            ('/tv/_next/static/b.css?v=2', {'Accept-Encoding': 'gzip'}, True),
+            (chunk, {'Accept-Encoding': 'identity'}, False),
+            (chunk, {'Accept-Encoding': 'gzip', 'Range': 'bytes=0-'}, False),
+            (TV_HEALTH, {'Accept-Encoding': 'gzip'}, False),
+        ):
+            with self.subTest(path=path, headers=headers):
+                reply = self.expect(client, 200, 'GET', path, headers=headers)
+                self.assertEqual(reply.headers.get('Content-Encoding'), 'gzip' if encoded else None)
+                self.assertEqual(gzip.decompress(reply.body) if encoded else reply.body, TV_BODY)
+                self.assertEqual(reply.headers.get_all('Cache-Control'), ['private, no-store'])
+                self.assertEqual(reply.headers['Vary'], 'Accept-Encoding')
 
     def test_tv_offline_document_keeps_login_and_retry_target(self):
         path = '/tv/watch?id=original%2Fid&episode=2'

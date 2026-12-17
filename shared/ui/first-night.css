@@ -1,0 +1,54 @@
+/* Static samples of night-scene.js (drawSky and the first createLake frame).
+   Keep these tiny WebPs in the render-blocking sheet, so the first paint has
+   both layers even before scripts run. The canvases take over atomically. */
+[data-theme="dark"] .first-view:not(.scene-ready) .night-scene {
+  visibility: visible;
+  --mx: 73.5%;
+  --my: 24.6%;
+  --radius: min(clamp(21px, 2.917vw, 64px), 5.7dvh);
+  background: #0c101b;
+}
+[data-theme="dark"] .first-view:not(.scene-ready) #night-sky {
+  background: url("data:image/webp;base64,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") center / 100% 100%;
+}
+[data-theme="dark"] .first-view:not(.scene-ready) #night-lake {
+  /* Double width leaves a full half-frame on either side of the reflection. */
+  background: url("data:image/webp;base64,UklGRrYFAABXRUJQVlA4IKoFAACQKQCdASogA20APrVaqVAnJSOmoLSYKOAWiWltfv/en/+/y3BKePAIH24o35uct6//+lu6v+56zrSW6zGWD6vvnLq+lFCGpnVq1car10exZvyY2GUch/6Fo9izp06dOnTp07znjQ9+8b+odM2BMlhhSz+pxR1YjH5lSL1CJUL/lnjVpAPvilseYfoMXHoAQ2PMzEsoLwyEkorXx7IxxBhYC7u4VmUD0lnrPywvItIcPxCgiA1OTzcs8OUlDdRqADZNt222dxrM+otkxetP55PGqLeNS6vt7pUeE+jMXWLaZaaFTU5KKIROI3T/3t9Fdnftt7KgG1FZA9Zg363x9TS+Lb/X3vCZXJXhUOhTeRhL7gGdGuh2VAAcCAa+58fr7lyjagO1EAqiryQ5hTOi0cMRpX2DuqKtuGj8w+d2QpwO9eUVTVzRCkp+UuvaOVSfL7MKSmD9QAD+5sxvg3UXSpsWSl8JwADGfg5TgyHBO2/AyDlvOP6F/ebV27ORfE00hgq6jW+8kSspLd9v+jYtDO1OmN1k2qRK7GiuLHKYCtcViW8zWsFBOaWeLZ8vyAAlHWoteBZB8ssiVpkEg7bfs9UAwcIOLiv9Xa6eyhjZbPoZlENdF9oFD23FDADi6xP5rIxJZN2hxOD2qYiG8+1L3I3bvjjGH5E3S5acBSSOPwicrWVkdw4BJG/vWmLIT48BugKpztF6DJBpxxEnYheSWgpxitmANplEM1kFQAIQDMHcnOLEZguFAl0rhv7V9gy3QBQrP8FmfF+FPtTOkjQcP6ygqOlBwywDKrXS5RqAPwcxb/c/Q7hG2pwLaahc0X3uSvm09aou56WV/Sv7q56PvcGLZKVjPRS3exIyouwdEjd4cQbyQzCvPB2q8oOBAbPf4rV2Hy5mR2EZKmU+LdjFbpd3+rt/YDeVp3wcoExhNHZpbBg2LWcWfAezPtnf4VR6shXhKVMxigR5tu7h2hz8azN5Tm8paM0Yd1kGQwCEicH11I9AtMb3vDFo+DAMKwzUibc4rSpz7EvFdCXFayq38ANIGKlfybxr0tl7gy6fV4HXGA9b4+Go6NgVoAA2RHXGqCXm1NVApwUFAwbBXiLiVcPjehi6v7jqCLN1XWwSGx94+bn8WzPIgFCD9dI2q9eQEZV3Jlk1cLyNRymHbaXVo0eOHNiLe0jDib9jjGs1SEXNHRs7M5zm0X52j6CmW9ImmGu5gmnItY1bXgFIBsipzOXDQALyplTnAYBlIHLzNd6qzuuQuJlGb02xTvtZhWFuXtOlv6NHZe9rLYdXNSxmxR2mBzjggwPgRg2s0xnu2h4zh3Zu1ZhPraLjzAV0PJRElnJyhBfHkv6L/RRi8u1MTisoYDiETv05oGXcfVo5t88I7hWraIyPz7EhJVLtNN1Yk29Bx7e1bz4fryitHlQAJC9kbQYJEIApDornyD/ROMkkjZJ2c8mD51lAjdPCjMOQNHhJkHK8plZuBzJ+A1eozm1HfRkrClDSjEJRPKpAgZ5sam+ff96MIzLxo2HxN9Av4b7atYL2HMCKeMiH+2WXjykMMKMZhbOIt/3fSgpvFyFZk1dboaKF3Q1UrjdbLzGbCAiCsA0LsY47PRx338VTxMaX6rAC0fpCSf41bNhUR+DZLPccFWahItR29th8TceJ5bwQUUKFGe7OLuEjW4rtFy0kCTaq7HEEFSKTXq7eswlUqLjGzZIIWtqWK3QjekTcYZvS4yosfi9xpaD8N46K2oux3N8JZrRU8RBczRYQTExH9ddJGsbTjqYDYNHKLTKNW01LHjvNo8gPvYH4C0rkXQryCMhphZTq8lHoMymBjPSrKioJp9OLQnmgQsHBiae8ZW7tKPWJ7jgC/j5TREu7OfE5NZKtUVgFEDfAnFwrokQ6TyqBNWD7fZ1H8tPWft89CFqPh8oUriBbUEAA") calc(100% - var(--mx)) center / 200% 100%;
+}
+[data-theme="dark"] .first-view:not(.scene-ready) .night-scene::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: var(--mx);
+  top: var(--my);
+  transform: translate(-50%, -50%);
+  width: calc(8 * var(--radius));
+  aspect-ratio: 1;
+  background: url("data:image/webp;base64,UklGRkYCAABXRUJQVlA4IDoCAACQEgCdASrAAMAAPl0ulkejoqIhoTmYMHALiWlu3V9gKg+gTQErR7jQ8LBTl/Yuie/EOFAHBZwemkJeQXKxfSMbCC7R1gf1TYWLm+lQK6d8KGLPa8Ccg3w41HYOwY+bAkKjGbUToVJsfRSIWLsdcgOCTdysBpYPLKHKw2aasNNQpmAoidFNMsZNOwulBcMQkrRmOkboT15EuXkWqSdAAP77nz9UUWB8BT9v6MJFyyYx59NJh1T6B8M4rkrc32JKD2OCm2+wypxJ9ju64HE1AVi4fsalVDcyu0lNSd+dAf365Wwkjl9BgZDxTtSqU1JnwbHMFI9taupvdrDP1bysiQwOBODKSSBZGdIasChNcILAOIW77buoPGg9nWRMaOl9C1HuoQ7HsadsK6zou9bMSNjgTM/7JxO1F/InKZxRc0osDj1Ajl6Xuix/zgDtqkfh/Hf5ZBeO0rYsVjXrhX+FuWgrmXbqpcvSWUYj51rDITIXLPt12Cbv+IDqrbCfQngl5ek0JwXNz4nekrBJuMylOkHePIlfdlFRiXJHtL4yZVV+emk46FfSXSRZWykZMV9UJxvVRhIOoWr+NBE/Wk8wM7qfPBKrbQg91ClicEGz8ZVVHNtCachR1Fi4Pt0ORd0v5AM/1U3aIbG1W5WAK59oOhaQaYhO8BLXG5XUrxMGIRxDYjEEd1QhFP8+9QP0n2aMLCq3+hJjVh4Qs/oiu1osHSJeetV7vIAKU9M3IsqwKi9e3leo6XXuHuAAAAA=") center / cover;
+  mask-image: radial-gradient(closest-side, #000 28%, transparent);
+}
+@media (max-width: 540px) {
+  [data-theme="dark"] .first-view:not(.scene-ready) .night-scene {
+    --mx: 83.4%;
+    --my: 22.5%;
+    --radius: min(6.667vw, 5.7dvh);
+  }
+}
+@media (aspect-ratio < 2) {
+  [data-theme="dark"] .watch .first-view:not(.scene-ready) .night-scene {
+    --head: max(52px, 9.5dvh);
+    --side: calc((100vw - min(1200px, (100dvh - var(--head)) * 16 / 15 + 30px)) / 2);
+    --mx: calc(100% - var(--side) / 2 - 8px);
+    --my: max(24.6%, var(--head) + 82px + var(--radius));
+  }
+  @media (aspect-ratio < 13/10), (max-width: 640px) {
+    [data-theme="dark"] .watch .first-view:not(.scene-ready) .night-scene {
+      --mx: 50%;
+      --my: calc(var(--head) + 36px);
+      --radius: min(24px, 5.7dvh);
+    }
+  }
+  @media (max-width: 559px) {
+    [data-theme="dark"] .watch .first-view:not(.scene-ready) .night-scene { --head: max(110px, 14.6dvh); }
+  }
+}

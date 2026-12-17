@@ -31,6 +31,13 @@ LEGACY = {'/index.html': '/', '/watch.html': '/watch/', '/tv.html': '/tv/', '/to
 CSP = "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 
 
+def connect_local(conn):
+    # On Windows an unused loopback port can consume the entire health timeout.
+    # Bound only the TCP handshake, keeping the service's response budget intact.
+    conn.connect()
+    conn.sock.settimeout(2)
+
+
 def daily_destination(preview=False, preview_port=4300):
     port = preview_port if preview else 3000
     probe = '/api/local-preview/status' if preview else '/api/health'
@@ -319,8 +326,9 @@ class Portal(BaseHTTPRequestHandler):
                 return self.redirect(destination, 302)
             return self.html((ROOT / ROUTES[path]).read_bytes(), 503)
         if path == '/api/services/watch':
-            conn = HTTPConnection('127.0.0.1', self.watch_port, timeout=2)
+            conn = HTTPConnection('127.0.0.1', self.watch_port, timeout=0.2)
             try:
+                connect_local(conn)
                 conn.request('GET', '/')
                 online = 200 <= conn.getresponse().status < 400
             except (HTTPException, OSError, ValueError):

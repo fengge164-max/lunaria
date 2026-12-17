@@ -110,6 +110,12 @@ def forward(handler, path, port, key_file, body=None):
         return _gateway_error(handler, path, 503, 'TV 服务还未配置，请检查本地启动设置。')
     headers = {name: value for name, value in handler.headers.items() if name.lower() in _REQUEST}
     headers.update({PROOF: proof, 'Accept-Encoding': 'identity', 'Connection': 'close'})
+    # Let Next compress its large JS/CSS chunks without changing the no-store
+    # policy, media byte ranges, or how API and HTML responses are streamed.
+    # Next can gzip a 206 slice while reporting offsets in uncompressed bytes.
+    if ('Range' not in handler.headers and path.startswith('/tv/_next/static/')
+            and path.endswith(('.js', '.css'))):
+        headers['Accept-Encoding'] = handler.headers.get('Accept-Encoding', 'identity')
     upstream = http.client.HTTPConnection('127.0.0.1', port, timeout=15)
     started = False
     try:

@@ -57,10 +57,13 @@ test('mounted TV routes, assets and fresh gateway proof', { timeout: 60_000 }, a
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('set-cookie'), null);
   const html = await response.text();
-  for (const href of ['/tv/live', '/tv/manifest.webmanifest', '/tv/lunaria/night-room.css', '/tv/lunaria/splash.js', '/tv/favicon.ico']) {
+  for (const href of ['/tv/live', '/tv/manifest.webmanifest', '/tv/lunaria/night-room.css', '/tv/lunaria/splash.js', '/tv/favicon.ico?v=startv2', '/ui/first-night.css']) {
     assert.ok(html.includes(`"${href}"`), href);
   }
   assert.match(html, /href="\/tv\/_next\/static\//);
+  assert.match(html, /<script [^>]*src="\/ui\/night-scene\.js"/);
+  assert.match(html, /<form [^>]*action="\/tv"/);
+  assert.match(html, /<input [^>]*name="s"/);
   const manifest = await (await get('/tv/manifest.webmanifest', { headers })).json();
   assert.equal(manifest.start_url, '/tv');
   assert.equal(manifest.scope, '/tv');

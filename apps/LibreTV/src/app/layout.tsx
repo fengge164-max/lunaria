@@ -43,16 +43,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {/* Browsers must include the site session even for a same-origin manifest. */}
         <link rel="manifest" href={tvPath('/manifest.webmanifest')} crossOrigin="use-credentials" />
+        {/* Shared with the portal and available before hydration. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/ui/first-night.css" />
         <link rel="stylesheet" href={tvPath('/lunaria/night-room.css')} />
       </head>
       <body className="lunaria-splash">
         {/* The shared module binds once. Keep its canvases across TV navigations. */}
-        <div className="first-view tv-night" aria-hidden="true">
+        <div className="first-view tv-night" suppressHydrationWarning aria-hidden="true">
           <div className="night-scene">
-            <canvas id="night-sky" />
-            <canvas id="night-lake" />
+            <canvas id="night-sky" suppressHydrationWarning />
+            <canvas id="night-lake" suppressHydrationWarning />
           </div>
         </div>
+        <script type="module" defer src="/ui/night-scene.js" />
         <canvas id="splash" className="lunaria-canvas" aria-hidden="true" />
         {/* The shared module starts its one-shot intro on import. */}
         <script type="module">{`

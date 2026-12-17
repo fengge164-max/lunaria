@@ -1,8 +1,8 @@
 'use client';
 
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Script from 'next/script';
+import { TV_BASE_PATH } from '@/lib/tv-path';
 import { useQuery } from '@tanstack/react-query';
 import { Header } from '@/components/header';
 import { DetailModal } from '@/components/detail-modal';
@@ -50,9 +50,15 @@ function HomeContent() {
   const [streamedOutcomes, setStreamedOutcomes] = useState<SourceSearchOutcome[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // URL 驱动搜索：?s= 变化时回填输入框
-  useEffect(() => {
-    if (urlQuery) setInput(urlQuery);
+  // 水合前浏览器已允许键入。首次接管时保留现场值，之后仍由 URL 驱动搜索。
+  const previousQuery = useRef(urlQuery);
+  useLayoutEffect(() => {
+    if (previousQuery.current !== urlQuery) {
+      previousQuery.current = urlQuery;
+      if (urlQuery) setInput(urlQuery);
+    } else if (inputRef.current) {
+      setInput(inputRef.current.value);
+    }
   }, [urlQuery]);
 
   // 源名回显：失败/停用提示里显示友好名称而非裸 key
@@ -161,7 +167,6 @@ function HomeContent() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Script type="module" src="/ui/night-scene.js" />
       <Header />
 
       <main className={cn('station-main flex-1', !urlQuery && 'station-home')}>
@@ -177,7 +182,7 @@ function HomeContent() {
           <div className="station-search-copy">
             <h1>{urlQuery ? '影片搜索' : '今晚看什么？'}</h1>
           <div ref={searchHistory.containerRef} className="catalog-field relative w-full">
-            <form
+            <form action={TV_BASE_PATH} method="get"
               className="w-full"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -188,6 +193,7 @@ function HomeContent() {
                 <Icon name="search" className="catalog-glass" />
                 <input
                   ref={inputRef}
+                  name="s"
                   className="flex-1 min-w-0 pr-2 bg-transparent text-sm text-content placeholder:text-faint focus:outline-none"
                   placeholder="输入电影或剧集名称"
                   value={input}

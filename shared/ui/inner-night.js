@@ -26,7 +26,7 @@ if (brand) {
   nav.setAttribute('aria-label', '小站入口');
   nav.innerHTML = `
     <a href="/watch/">一起看叭</a>
-    <a href="/tv/">STAR TV</a>
+    <a href="/tv">STAR TV</a>
     <a href="/tools/">其他工具</a>
     <a href="/daily/">AI日报</a>`;
   const isAccount = /^\/account\/?$/.test(location.pathname);
@@ -34,7 +34,7 @@ if (brand) {
   const tvLogin = isAccount && next.length === 1 && /^\/tv(?:[/?#]|$)/.test(next[0]);
   const path = tvLogin ? '/tv/' : location.pathname;
   for (const link of nav.querySelectorAll('a')) {
-    const base = link.pathname;
+    const base = link.pathname === '/tv' ? '/tv/' : link.pathname;
     if (path === base.slice(0, -1) || path.startsWith(base)) {
       link.setAttribute('aria-current', !tvLogin && path === base ? 'page' : 'location');
     }
